@@ -67,6 +67,11 @@ undefined4 __thiscall rb_00519b30(void *this,int param_1)
       local_4c = 0;
       ((undefined4 (__stdcall *)(__typeof__(DAT_00585174), __typeof__(0), __typeof__(0), __typeof__(0), __typeof__(0x400), __typeof__(local_9c)))(**(code **)(*DAT_00585174 + 0x14)))(DAT_00585174,0,0,0,0x400,local_9c);
       iVar5 = DAT_00583650 + 0x10;
+      /* Vanilla zeroes 4 unused stack dwords here (esp+0x18..0x24); kept via volatile stores. */
+      *(volatile int *)(_fr + 0x08) = 0;
+      *(volatile int *)(_fr + 0x0c) = 0;
+      *(volatile int *)(_fr + 0x10) = 0;
+      *(volatile int *)(_fr + 0x14) = 0;
       if (DAT_005ae9b4 < 1) {
         return 0;
       }
@@ -85,9 +90,10 @@ undefined4 __thiscall rb_00519b30(void *this,int param_1)
                 pfVar7 = pfVar7 + 1;
               }
               FUN_00469b10(this,afStack_c8);
-              fVar8 = (float10)fStack_a8 * (float10)_DAT_00587730 +
+              /* Vanilla sums x+y+z (fStack_b0*c0 + fStack_ac*c1 + fStack_a8*c2), left to right. */
+              fVar8 = (float10)fStack_b0 * (float10)_DAT_00587728 +
                       (float10)fStack_ac * (float10)_DAT_0058772c +
-                      (float10)fStack_b0 * (float10)_DAT_00587728;
+                      (float10)fStack_a8 * (float10)_DAT_00587730;
               if (fVar8 < (float10)_DAT_0054e9a0) {
                 lVar9 = __ftol((float10)(*(int *)((int)this + 0x202a4) << 0x10) -
                                (float10)*(int *)((int)this + 0x202a8) * fVar8 *

@@ -10,12 +10,13 @@ data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py
 Never write into vanilla `game/LoM`.
 
 **Current release:** v1.01b. It is built on the v1.01a release and adds
-five bug fixes versus that image. The visible one is a missing fortress
+six fixes versus that image. The visible one is a missing fortress
 gate sprite during sieges (`00411ba0`). The others are a low-memory
 warning that printed "(null)" (`00505d80`), wrong arguments on the
 ambient-sound script command (`0047aa20`), a wrong debug-grid colour
-(`00504ce0`), and a sound-buffer counter that subtracted the wrong
-field (`00478f60`, no gameplay effect). See `CHANGES.md` and
+(`00504ce0`), a sound-buffer counter that subtracted the wrong
+field (`00478f60`, no gameplay effect), and an exact-match cleanup of
+the lighting-grid function (`00519b30`, no gameplay effect). See `CHANGES.md` and
 `RELEASE_NOTES_v1.01b.md` for the function-level notes.
 
 v1.01a fixed number formatting (`0053ca20`): values printed with `%g`
@@ -80,10 +81,10 @@ or `./build.sh hookset_r149.txt build/release`. Install the resulting `lomse_sa.
 
 Rebuild flags used for the official 1.01b / hookset_r149 images include
 `-Wl,--no-insert-timestamp` and `-Wl,--build-id=none` on the rb_part and harness links.
-The shipped Ready to Play `lomse_sa.exe` is md5 `80f221fb6915f4f8af198b852e5d52ef`,
-SHA256 `662e5a7e4299d60a1a89b19a17f6885bd82971c09f2e419a3244bd9f475ef454`.
+The shipped Ready to Play `lomse_sa.exe` is md5 `8ecab7e3ab6888202cd28287ff5a513a`,
+SHA256 `8d4d0071d524c2328b2a9515e22be5f58866f8e3bb28df7dadafdc3725411404`.
 
-This 1.01b image includes five decompiled-C bug fixes versus the v1.01a
+This 1.01b image includes six decompiled-C fixes versus the v1.01a
 `lomse_sa.exe` (SHA256
 `e1ce821d19a72e5da6eda5145cb25807e4b41ad360d028ac0694d3fb2355c95e`). See
 `CHANGES.md` for the function-level notes.

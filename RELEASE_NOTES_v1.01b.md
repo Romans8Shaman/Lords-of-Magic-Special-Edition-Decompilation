@@ -16,9 +16,11 @@ You need a legitimate copy of Lords of Magic Special Edition. This release is no
 
 - **Sound-buffer size counter (`00478f60`).** A sound-memory counter subtracted the DirectSound caps `dwSize` field instead of `dwBufferBytes`. The counter is not used for gameplay, so this had no visible effect, but it now matches the original game.
 
+- **Lighting grid exact match (`00519b30`).** The lighting/shade grid function summed its dot product in the order z+y+x where the original game sums x+y+z, and it did not clear four unused stack dwords that the original clears. Neither affected gameplay, but the function now matches the original game exactly.
+
 ## Testing notes
 
-All 102 functions captured in a live soak were replayed against the original game (52 matched in full, 50 stopped early without a mismatch). Those 50 were then checked by hand against the original disassembly: 47 were identical, and 2 were harmless differences (an optional RGB565 display mode in `004750b0`, and a different add order in a dot product in `00519b30`). Gate and wall damage during a siege was not exercised in testing; the gate stayed at full hit points in both the rebuild and the original game in those runs.
+All 102 functions captured in a live soak were replayed against the original game (52 matched in full, 50 stopped early without a mismatch). Those 50 were then checked by hand against the original disassembly: 48 were identical (including `00519b30`, which was brought into exact agreement), and 1 was a harmless difference (the optional RGB565 display mode in `004750b0`). Gate and wall damage during a siege was not exercised in testing; the gate stayed at full hit points in both the rebuild and the original game in those runs.
 
 Windows 11 sound and color support from 1.0 is unchanged: menu clicks and the announcer play natively, and colors come out right without XP compatibility mode. The 1.01a number-formatting fix is also unchanged.
 
@@ -27,4 +29,4 @@ Windows 11 sound and color support from 1.0 is unchanged: menu clicks and the an
 Download `Lords_of_Magic_SE_Decompile_v1.01b_Ready_to_Play.zip`, unzip it, and follow the instructions in `Ready to Play/HOW TO PLAY.txt`. Copy `lomse_sa.exe` and `lomse_sa.exe.manifest` into the English folder of your Lords of Magic Special Edition install, next to the original `lomse.exe`. Leave the original `lomse.exe` in place. Turn off XP compatibility mode on `lomse_sa.exe`, then double-click `lomse_sa.exe`.
 
 SHA256 of Ready to Play/lomse_sa.exe:
-662e5a7e4299d60a1a89b19a17f6885bd82971c09f2e419a3244bd9f475ef454
+8d4d0071d524c2328b2a9515e22be5f58866f8e3bb28df7dadafdc3725411404
