@@ -2,6 +2,29 @@
 
 Lords of Magic Special Edition 3.01 (`lomse.exe`, md5 `92a0d830e54a9d2934bb3e9b71dcad80`) rebuilt from source.
 
+## v1.01c — Sound Debug Log Fix
+
+Official image: standalone `lomse_sa.exe` 1.01c, md5 `fb00fde2447e41e5a4311a16dd3fb8b3`,
+SHA256 `ff76adbfabce95397078901eb23835d0d022ce9484500cb9bbec0f22c40aa51a`
+(3255296 bytes). Hookset `hookset_r149.txt` (unchanged, 6,777 entries). Official
+compiler: llvm-mingw 20261104 (msvcrt, clang 23.1.5). No new PE imports.
+The sidecar `lomse_sa.exe.manifest` is unchanged.
+
+### Fix versus v1.01b
+
+**Leftover sound debug log (`004fec80`).** Versions 1.6 and 1.7 of the
+rebuild added a diagnostic log, `lomse_sa_audio.log`, written next to the exe.
+It was called from five sound and file-open functions (`004783d0`, `00478570`,
+`00478c00`, `004fe720`, `004feb10`). Each call opened the file, appended a line
+and closed it again, on every sound play and every file open. The original
+game writes no such file, so this was extra disk work, plus a log file that
+grows without limit. The three logger functions in `src/fn/004fec80.c`
+(`v16_audio_log`, `v16_audio_log_hr`, `v16_audio_log_i`) are now empty unless
+the source is built with `-DLOM_AUDIO_LOG`. The five callers are unchanged.
+Only `004fec80.o` differs from v1.01b (all 6,123 other C objects compare
+identical). Gameplay, sound and file-lookup behaviour are unchanged; the only
+difference is that no log file is written.
+
 ## v1.01b — Fortress Gate and Sound Fixes
 
 Official image: standalone `lomse_sa.exe` 1.01b, md5 `8ecab7e3ab6888202cd28287ff5a513a`,

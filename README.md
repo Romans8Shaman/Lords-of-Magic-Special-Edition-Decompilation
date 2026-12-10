@@ -9,7 +9,13 @@ original, proven one function at a time, then a standalone relink.
 data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py`.
 Never write into vanilla `game/LoM`.
 
-**Current release:** v1.01b. It is built on the v1.01a release and adds
+**Current release:** v1.01c. It is built on v1.01b and has one change: the
+leftover sound debug log (`lomse_sa_audio.log`) is removed. v1.01b wrote that
+file next to the exe on every sound play and file open, which the original game
+never does. The change is in `004fec80` only. See `CHANGES.md` and
+`RELEASE_NOTES_v1.01c.md`.
+
+v1.01b built on the v1.01a release and added
 six fixes versus that image. The visible one is a missing fortress
 gate sprite during sieges (`00411ba0`). The others are a low-memory
 warning that printed "(null)" (`00505d80`), wrong arguments on the
@@ -40,8 +46,7 @@ An earlier two-argument `Play(buf, 0, 0)` call left Windows 11 dropping
 every static sample (menu clicks and announcer) while menu music (correct
 3-arg Play) still worked. 8-bit SFX are always upsampled to 16-bit before
 CreateSoundBuffer, with music-like `0xE0|LOCSOFTWARE|GLOBALFOCUS` flags
-first. `lomse_sa_audio.log` records every play request, volume/gate,
-CSB/Lock/Play HRESULT, and MPQ open. See `CHANGES.md`.
+first. (v1.0 to v1.01b also wrote a `lomse_sa_audio.log` debug log; it is removed in v1.01c.) See `CHANGES.md`.
 
 Official inputs (read-only): vanilla `lomse.exe` md5 `92a0d830e54a9d2934bb3e9b71dcad80`,
 vanilla `smackw32.dll` md5 `069f9a1bb3a768e2e42ccd2b66c0f77d`. The tools default to
@@ -79,9 +84,11 @@ or `./build.sh hookset_r149.txt build/release`. Install the resulting `lomse_sa.
 `smackw32.dll` only into `game/LoM_rb` and `game/LoM_rb2`. The harness also needs
 `smackw32_orig.dll` (vanilla) in the same English directory.
 
-Rebuild flags used for the official 1.01b / hookset_r149 images include
+Rebuild flags used for the official 1.01b and 1.01c / hookset_r149 images include
 `-Wl,--no-insert-timestamp` and `-Wl,--build-id=none` on the rb_part and harness links.
-The shipped Ready to Play `lomse_sa.exe` is md5 `8ecab7e3ab6888202cd28287ff5a513a`,
+The shipped v1.01c Ready to Play `lomse_sa.exe` is md5 `fb00fde2447e41e5a4311a16dd3fb8b3`,
+SHA256 `ff76adbfabce95397078901eb23835d0d022ce9484500cb9bbec0f22c40aa51a`
+(3255296 bytes). The v1.01b exe was md5 `8ecab7e3ab6888202cd28287ff5a513a`,
 SHA256 `8d4d0071d524c2328b2a9515e22be5f58866f8e3bb28df7dadafdc3725411404`.
 
 This 1.01b image includes six decompiled-C fixes versus the v1.01a

@@ -6,8 +6,8 @@
  * (Steam's installscript writes cdpath=c:\\), ignore it and use the exe
  * folder (or exe\\English\\). Then SetCurrentDirectory there, like vanilla
  * chdir-to-CDPath, but never to a bare drive that would prompt for a CD.
- * Also writes lomse_sa_audio.log next to the exe (path/cwd/DirectSound notes).
- * v1.7: v16_audio_log_i for signed decimal (volumes / gates). */
+ * v1.6/v1.7 also wrote lomse_sa_audio.log next to the exe (path/cwd/DirectSound notes).
+ * v1.01c: that debug log is compiled out (see v16_audio_log below). */
 #include "lom.h"
 
 #define Ordinal_401 ((undefined4 (__stdcall *)(undefined4, undefined4, undefined4, undefined4))0x00533864) /* thunk -> STORM.DLL!Ordinal_401 */
@@ -141,6 +141,10 @@ int v16_storm_open_exedir(char *name, undefined4 param_2)
   return 0;
 }
 
+/* v1.01c: the v1.6/v1.7 debug log (lomse_sa_audio.log) is compiled out. Vanilla writes no such
+ * file. The three logger functions stay as empty stubs so the sound code that calls them is
+ * byte-for-byte unchanged. Build with -DLOM_AUDIO_LOG to bring the old logging back for diagnosis. */
+#ifdef LOM_AUDIO_LOG
 void v16_audio_log(char *msg)
 {
   char path[260];
@@ -246,6 +250,24 @@ void v16_audio_log_i(char *msg, int v)
   buf[n] = 0;
   v16_audio_log(buf);
 }
+#else
+void v16_audio_log(char *msg)
+{
+  (void)msg;
+}
+
+void v16_audio_log_hr(char *msg, int hr)
+{
+  (void)msg;
+  (void)hr;
+}
+
+void v16_audio_log_i(char *msg, int v)
+{
+  (void)msg;
+  (void)v;
+}
+#endif
 
 static void v16_set_path_from_dir(int param_1, char *dir)
 {
