@@ -10,14 +10,12 @@ int __fastcall rb_004c8670(void *param_1)
 
 {
   int iVar1;
-  bool bVar2;
   int iVar3;
   undefined *puVar4;
   int iVar5;
   int iVar6;
   int *piVar7;
   undefined *puVar8;
-  bool bVar9;
   
   iVar3 = -1;
   iVar6 = 0;
@@ -60,13 +58,15 @@ int __fastcall rb_004c8670(void *param_1)
       piVar7 = (int *)((int)param_1 + 0x18);
       do {
         iVar1 = *piVar7;
-        bVar9 = iVar1 == iVar6;
-        bVar2 = iVar6 <= iVar1;
+        /* PATCH v1.01e (original-game bug): the original (4c86e3..4c86f1) re-compares after taking a new
+         * maximum, so it also sets -1 on every new maximum, and this second "unique maximum" pass could
+         * never pick anyone. Now it works like the first pass (+0x58): a new maximum takes the index and
+         * only a tie gives -1. */
         if (iVar6 < iVar1) {
           iVar3 = iVar5;
           iVar6 = iVar1;
         }
-        if (!bVar9 && bVar2 || bVar9) {
+        else if (iVar1 == iVar6) {
           iVar3 = -1;
         }
         iVar5 = iVar5 + 1;

@@ -28,7 +28,8 @@ uint __fastcall rb_0052be20(int param_1)
   iVar1 = DAT_005cd2f0;
   if (0 < DAT_005cd2f0) {
     piVar7 = local_fa0;
-    for (iVar4 = DAT_005cd2f0; iVar4 != 0; iVar4 = iVar4 + -1) {
+    /* original-game fix: local_fa0 holds 1000 ints; never fill more than that */
+    for (iVar4 = (DAT_005cd2f0 < 1000) ? DAT_005cd2f0 : 1000; iVar4 != 0; iVar4 = iVar4 + -1) {
       *piVar7 = -1;
       piVar7 = piVar7 + 1;
     }
@@ -45,7 +46,8 @@ uint __fastcall rb_0052be20(int param_1)
         return uVar2;
       }
       iVar5 = *(int *)(uVar2 + 0xc4 + *(int *)(uVar2 + 0x50) * 0x4c);
-      local_fa0[iVar5] = local_fa0[iVar5] + 1;
+      /* original-game fix: skip unit types outside the 1000-entry histogram */
+      if ((uint)iVar5 < 1000) local_fa0[iVar5] = local_fa0[iVar5] + 1;
     }
     iVar4 = iVar4 + 1;
     piVar7 = piVar7 + 3;
@@ -56,6 +58,7 @@ uint __fastcall rb_0052be20(int param_1)
   iVar4 = 0;
   if (1 < iVar1) {
     piVar7 = local_fa0;
+    /* original-game fix: the max scan reads at most the 1000 histogram entries (the later loop keeps iVar1) */
     do {
       piVar7 = piVar7 + 1;
       if (local_fa0[0] < *piVar7) {
@@ -63,7 +66,7 @@ uint __fastcall rb_0052be20(int param_1)
         local_fa0[0] = *piVar7;
       }
       iVar5 = iVar5 + 1;
-    } while (iVar5 < iVar1);
+    } while (iVar5 < ((iVar1 < 1000) ? iVar1 : 1000));
   }
   iVar5 = 0;
   if (0 < iVar1) {

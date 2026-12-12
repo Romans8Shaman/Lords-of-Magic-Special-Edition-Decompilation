@@ -9,7 +9,16 @@ original, proven one function at a time, then a standalone relink.
 data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py`.
 Never write into vanilla `game/LoM`.
 
-**Current release:** v1.01d. It is built on v1.01c. It fixes one
+**Current release:** v1.01e. It is built on v1.01d and comes in two
+versions. **All Fixes** (the default, in `Ready to Play/`) fixes seven more
+places where the rebuilt code did not match the original, plus 19 bugs that
+were already in the original 1998 game (mostly crashes or memory overwrites
+on bad input such as damaged saves, bad script ids or long chat lines).
+**Rebuild-Fixes Only** (in `Ready to Play - Rebuild-Fixes Only/`, tag
+`v1.01e-port-only`) has just the seven rebuild fixes and behaves like the
+original game. See `CHANGES.md` and `RELEASE_NOTES_v1.01e.md`.
+
+v1.01d was built on v1.01c. It fixed one
 original-game bug: in `004e74d0` a table search that found nothing read a
 never-written stack value instead of taking the clean "not found" path. It
 also fixes seven places where the rebuilt code did not match the original:

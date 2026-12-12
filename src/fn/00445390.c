@@ -88,6 +88,12 @@ void __cdecl rb_00445390(void *vm)
             this_00 = vm;
             puVar8 = puStack_28;
             piVar5 = vm;
+            /* PATCH v1.01e round 5 (original-game fix): original 445669/445673 fall through to 445685 and read
+             * [ebx+0xe0] with ebx = NULL (failed building lookup) or the popped integer. Take the existing
+             * "cannot afford" exit instead (same as the 43d300 NULL path at 445663). */
+            bVar3 = 0;
+            uVar7 = uStack_24;
+            goto LAB_004456e2;
           }
           else {
             this_00 = (int *)FUN_00482ac0(&DAT_005aa12c,iVar4,3);
@@ -116,6 +122,12 @@ void __cdecl rb_00445390(void *vm)
             }
             puVar8 = puStack_28;
             piVar5 = vm;
+            /* PATCH v1.01e round 5 (original-game fix): original 445669/445673 fall through to 445685 and read
+             * [ebx+0xe0] with ebx = NULL (failed building lookup) or the popped integer. Take the existing
+             * "cannot afford" exit instead (same as the 43d300 NULL path at 445663). */
+            bVar3 = 0;
+            uVar7 = uStack_24;
+            goto LAB_004456e2;
           }
         }
         else {

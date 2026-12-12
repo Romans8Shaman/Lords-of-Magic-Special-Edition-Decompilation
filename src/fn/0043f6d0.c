@@ -72,6 +72,10 @@ void __cdecl rb_0043f6d0(void *vm)
   this_00 = (int *)FUN_00482ac0(&DAT_005aa12c,(int)vm,0);
   if (this_00 == (int *)0x0) {
     OutputDebugStringA(s_SF_enterbuilding___no_army_00556668);
+    /* PATCH v1.01e round 5 (original-game fix): Sierra logs "no army" and then still calls through the NULL army
+     * (43f823 'mov edx,[edi]' and 004225a0). Both script args are already popped and the op pushes no result,
+     * so returning here leaves the script stack exactly as the success path does. */
+    return;
   }
   this_01 = (int *)FUN_00482ac0(&DAT_005aa12c,uStack_14,2);
   if (this_01 != (int *)0x0) {

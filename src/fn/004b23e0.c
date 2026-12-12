@@ -28,7 +28,13 @@ void __fastcall rb_004b23e0(int param_1)
   local_f3 = *(undefined4 *)(param_1 + 0x130);
   local_ef = *(undefined4 *)(param_1 + 0x134);
   local_104 = 0x53;
-  FUN_0053a090(local_eb,&DAT_0055ce54,param_1 + 0x138);
+  /* original-game fix: bounded copy (234 chars + NUL) instead of sprintf("%s") into the 235-byte field. */
+  {
+    int r8_i;
+    const char *r8_s = (const char *)(param_1 + 0x138);
+    for (r8_i = 0; r8_i < 234 && r8_s[r8_i] != '\0'; r8_i++) ((char *)local_eb)[r8_i] = r8_s[r8_i];
+    ((char *)local_eb)[r8_i] = '\0';
+  }
   FUN_00489b70(&DAT_00584ae8,&local_108);
   return;
 #undef local_108

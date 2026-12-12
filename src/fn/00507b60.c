@@ -59,7 +59,9 @@ undefined4 __thiscall rb_00507b60(void *this,int *param_1)
       this_00 = (int *)FUN_00482ac0(this,param_1[1],3);
       FUN_00485080(this,param_1[1],0x2f);
       iVar1 = DAT_005aee70;
-      if (this_00 != (int *)0x0) {
+      /* PATCH v1.01e round 5 (original-game fix): puVar5 (the 0x2f lookup) is NULL-checked above but used here
+       * unchecked; skip the block when it is NULL instead of reading [0+0x48]. */
+      if (this_00 != (int *)0x0 && puVar5 != (undefined4 *)0x0) {
         iVar6 = puVar5[0x12];
         if ((iVar6 < 0) || (0xf < iVar6)) {
           local_1c = (void *)0x0;

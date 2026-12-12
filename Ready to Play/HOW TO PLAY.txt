@@ -1,4 +1,4 @@
-HOW TO PLAY — Lords of Magic Special Edition Decompilation 1.01e (Rebuild-Fixes Only)
+HOW TO PLAY — Lords of Magic Special Edition Decompilation 1.01e (All Fixes)
 
 Copy lomse_sa.exe and lomse_sa.exe.manifest into the English folder of your installed Lords of Magic Special Edition, next to the original lomse.exe. If an older lomse_sa.exe is already there, replace it with this one. Leave the original lomse.exe in place and do not replace or delete it. The .manifest file must sit next to lomse_sa.exe with that exact name.
 
@@ -6,7 +6,7 @@ Turn off XP compatibility mode on lomse_sa.exe before you test: right-click loms
 
 When the main menu appears you should hear the announcer say "Welcome to Lords of Magic." Menu button clicks should make a click sound. On the class and faith selection screens you should hear the announcer speak the class names (Warrior, Mage, Thief) and faith names (Order, Chaos, and the others) when you hover or click. The intro, menu, and sequences should still have their normal colors, and the hover labels should still appear. You do not need to start a campaign to test this — the menu and the New Game selection screens are enough.
 
-This 1.01e Rebuild-Fixes Only build fixes seven more places where the rebuilt code did not match the original: a second black fill after map scrolling (00517e10), the sprite transparent colour and a surface width that was cleared (004f3130), a garbage id number in script object text (004d1a80, 004d1e10), the exception translator arguments (00539af0), and a video-memory counter (0049ca00). It behaves like the original 1998 game and keeps all 1.01d, 1.01c and 1.01b fixes, including the removed sound debug log and the fortress gate sprite during sieges.
+This 1.01e All Fixes build fixes seven more places where the rebuilt code did not match the original (00517e10, 004f3130, 004d1a80, 004d1e10, 00539af0, 0049ca00), and also fixes 19 bugs that were already in the original 1998 game. Most of those are crashes or memory overwrites that only happen with bad input, such as a damaged save file, a bad script id, or a very long multiplayer chat line. Two change normal play slightly: an unowned site with one clear leader now goes to that player (004c8670), and the draw list is no longer re-sorted on ticks when no animation frame changed (004f6830). It keeps all 1.01d, 1.01c and 1.01b fixes, including the removed sound debug log and the fortress gate sprite during sieges. A Rebuild-Fixes Only version that behaves like the original game is also available.
 
 The game no longer writes a lomse_sa_audio.log file. If you have one left over from an older version, you can delete it.
 

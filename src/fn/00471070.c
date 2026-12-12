@@ -44,7 +44,9 @@ undefined4 __thiscall rb_00471070(void *this,int param_1,int param_2)
     OutputDebugStringA(s_No_ThisComputerDPID_00557298);
     return 0;
   }
-  if (*local_c == 0xffff) {
+  /* PATCH v1.01e round 5 (original-game fix): the player lookup returns NULL for an empty slot or no session;
+     * take the existing No_dpId exit instead of dereferencing it. */
+  if (local_c == (int *)0x0 || *local_c == 0xffff) {
     OutputDebugStringA(s_No_dpId_0055728c);
     return 0;
   }

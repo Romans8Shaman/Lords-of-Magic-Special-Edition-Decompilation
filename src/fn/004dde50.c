@@ -88,6 +88,11 @@ void __cdecl rb_004dde50(void *vm)
       *(undefined4 *)(iVar2 + iVar4 * 8) = 1;
       *(undefined4 *)(iVar2 + 4 + iVar4 * 8) = 0;
     }
+    /* PATCH v1.01e round 4 (original-game fix, port_plus_orig only): Sierra's op_getxywhdata pushes four
+     * placeholder results when the lookup fails, then falls through and reads *NULL (original 4dded7 jne 4ddf85;
+     * the error path ends at 4ddf85 'mov edx,[edi]' with edi = 0) = crash on a bad script id. Return after the
+     * placeholders; the script stack already holds the four values the success path would push. */
+    return;
   }
   uVar1 = *puVar3;
   if (*(int *)((int)this + 0x54) == 0) {

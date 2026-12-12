@@ -55,7 +55,9 @@ void __stdcall rb_00402020(void *param_1)
         iVar4 = FUN_004fbe60(&DAT_005ae974,iVar4,9)) {
       if (*(int *)(iVar4 + 0x5c) == *(int *)((int)param_1 + 0x28)) {
         iVar1 = FUN_004a8b50(&DAT_005ae958,*(int *)((int)param_1 + 0x1c),*(int *)(iVar4 + 0x1c));
-        local_20[iVar1] = 1;
+        /* original-game fix: 004a8b50 returns 8 for 'same tile'; local_20 is int[8], so the
+           original wrote onto its return address (x86 4020e6). Skip directions >= 8. */
+        if ((uint)iVar1 < 8) local_20[iVar1] = 1;
       }
     }
     iVar4 = 0;

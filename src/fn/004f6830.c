@@ -29,5 +29,8 @@ bool __fastcall rb_004f6830(void *param_1,undefined4 unused_reg_1,undefined4 unu
   }
   *(byte *)((int)param_1 + 0x34) = *(byte *)((int)param_1 + 0x34) | 2;
 LAB_004f687c:
-  return (*(byte *)((int)param_1 + 0x34) | 2) != 0;
+  /* PATCH v1.01e (original-game bug): the original returns (flags | 2) != 0 (4f6880 or al,2), which is
+   * always true. It now returns whether the frame-changed bit 2 is set. Callers: the object-list update
+   * (004f66a0) ORs these results and re-sorts the draw list (004f6270/004f62f0) only when the OR is non-zero. */
+  return (*(byte *)((int)param_1 + 0x34) & 2) != 0;
 }

@@ -542,11 +542,22 @@ joined_r0x00447e9e:
                     else {
                       uVar7 = 0;
                     }
-                    if (uVar7 == 0) {
-                      FUN_0053a090(local_78,s_Sir__s_00556850,(uint)local_98);
-                    }
-                    else {
-                      FUN_0053a090(local_78,s__s__s_00556858,uVar7,local_98);
+                    {
+                      /* original-game fix: format into a large scratch buffer and keep the first 30
+                         bytes (the original truncates at local_5a = local_78[30] anyway), so a long
+                         title + name cannot overrun local_78 into local_58 and the frame. */
+                      char r8_tmp[512];
+                      int r8_i;
+                      if (uVar7 == 0) {
+                        FUN_0053a090((undefined1 *)r8_tmp,s_Sir__s_00556850,(uint)local_98);
+                      }
+                      else {
+                        FUN_0053a090((undefined1 *)r8_tmp,s__s__s_00556858,uVar7,local_98);
+                      }
+                      for (r8_i = 0; r8_i < 0x1e; r8_i++) {
+                        ((char *)local_78)[r8_i] = r8_tmp[r8_i];
+                        if (r8_tmp[r8_i] == '\0') break;
+                      }
                     }
                     uVar7 = 0xffffffff;
                     local_5a = 0;

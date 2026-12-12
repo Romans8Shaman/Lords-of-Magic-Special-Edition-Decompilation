@@ -13,6 +13,24 @@
 #define s_C__lomse_source_storm_h_00555130 (*(char (*)[])0x00555130)
 
 #define LOM_SELF_004516a0 1
+/* PATCH v1.01e round 5 (original-game fix): the stored length comes from the save file and is used as the
+ * fread size into a fixed 0x2fc-byte buffer; a corrupt or foreign file overflows it. Read at most 0x2fc bytes and
+ * consume the rest so the file position matches the original. Valid saves always store exactly 0x2fc. */
+static uint r5_read_capped(char *dst, uint n, uint cap, int *f)
+{
+  char skip[64];
+  uint k, got;
+  if (n <= cap) return FUN_005397f0(dst, n, 1, f);
+  got = FUN_005397f0(dst, cap, 1, f);
+  n -= cap;
+  while (n != 0 && got != 0) {
+    k = n > sizeof(skip) ? sizeof(skip) : n;
+    got = FUN_005397f0(skip, k, 1, f);
+    n -= k;
+  }
+  return got;
+}
+
 undefined4 __thiscall rb_004516a0(void *this, int *volatile param_1)
 
 {
@@ -32,7 +50,7 @@ undefined4 __thiscall rb_004516a0(void *this, int *volatile param_1)
   else {
     FUN_005397f0((char *)&param_1,4,1,piVar1);
   }
-  FUN_005397f0((char *)((int)this + 0x48),(uint)param_1,1,piVar1);
+  r5_read_capped((char *)((int)this + 0x48),(uint)param_1,0x2fc,piVar1);
   if (param_1 != (int *)0x2fc) {
     FUN_004515d0((int)this);
   }

@@ -51,6 +51,9 @@ void __cdecl rb_00487580(void * vm)
       if (0 < iStack_8) {
         iVar4 = 0;
         do {
+          /* original-game fix: the file count is not capped; records past DAT_005aa1f4 (the count the
+             saver 00487220 writes) are read into a scratch dword so the file position is unchanged. */
+          if (iVar3 >= DAT_005aa1f4) { int r8_skip; FUN_005397f0((char *)&r8_skip,4,1,piVar1); iVar3 = iVar3 + 1; iVar4 = iVar4 + 0xc; continue; }
           FUN_005397f0((char *)(DAT_005aa1f8 + 4 + iVar4),4,1,piVar1);
           iVar3 = iVar3 + 1;
           iVar4 = iVar4 + 0xc;

@@ -6,6 +6,24 @@
 #define FUN_005397f0 ((uint (__cdecl *)(char *, uint, uint, int *))0x005397f0)
 
 #define LOM_SELF_00483a10 1
+/* PATCH v1.01e round 5 (original-game fix): the stored length comes from the save file and is used as the
+ * fread size into a fixed 0xa4-byte buffer; a corrupt or foreign file overflows it. Read at most 0xa4 bytes and
+ * consume the rest so the file position matches the original. Valid saves always store exactly 0xa4. */
+static uint r5_read_capped(char *dst, uint n, uint cap, int *f)
+{
+  char skip[64];
+  uint k, got;
+  if (n <= cap) return FUN_005397f0(dst, n, 1, f);
+  got = FUN_005397f0(dst, cap, 1, f);
+  n -= cap;
+  while (n != 0 && got != 0) {
+    k = n > sizeof(skip) ? sizeof(skip) : n;
+    got = FUN_005397f0(skip, k, 1, f);
+    n -= k;
+  }
+  return got;
+}
+
 undefined4 __thiscall rb_00483a10(void *this, int *param_1, char *volatile param_2, char *volatile param_3)
 
 {
@@ -31,7 +49,7 @@ undefined4 __thiscall rb_00483a10(void *this, int *param_1, char *volatile param
   if (uVar2 != 1) {
     return 0;
   }
-  uVar2 = FUN_005397f0(pcVar5,(uint)param_2,1,param_1);
+  uVar2 = r5_read_capped(pcVar5,(uint)param_2,0xa4,param_1);
   if (uVar2 != 1) {
     return 0;
   }
