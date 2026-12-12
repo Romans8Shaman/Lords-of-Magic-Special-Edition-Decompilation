@@ -42,7 +42,10 @@ void __fastcall rb_0049ca00(int param_1)
       ((undefined4 (__stdcall *)(__typeof__(DAT_00585168), __typeof__(local_6c), __typeof__((undefined4 *)(param_1 + 0x34)), __typeof__(0)))(**(code **)(*DAT_00585168 + 0x18)))(DAT_00585168,local_6c,(undefined4 *)(param_1 + 0x34),0);
       piVar3 = *(int **)(param_1 + 0x34);
       ((undefined4 (__stdcall *)(__typeof__(piVar3), __typeof__(local_6c)))(**(code **)(*piVar3 + 0x58)))(piVar3,local_6c);
-      DAT_0058372c = DAT_0058372c + local_6c[2] * local_6c[0];
+      /* v1.01e R7: the original adds lPitch * dwHeight (49ca98: mov ecx,[esp+0x18] = desc+0x10 lPitch;
+       * imul [esp+0x10] = desc+0x08 dwHeight), the same amount 0049cac0 subtracts on release.
+       * The decompile read desc+0 (dwSize 0x6c) instead of lPitch. */
+      DAT_0058372c = DAT_0058372c + *(int *)(_fr + 0x14) * local_6c[2];
     }
   }
   *(undefined4 *)(param_1 + 0x38) = 0;

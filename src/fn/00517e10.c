@@ -141,7 +141,15 @@ LAB_005182ee:
     auStack_64[0] = 100;
     uStack_14 = 0;
     ((undefined4 (__stdcall *)(__typeof__(DAT_00585174), __typeof__(&local_74), __typeof__(0), __typeof__(0), __typeof__(0x400), __typeof__(auStack_64)))(**(code **)(*DAT_00585174 + 0x14)))(DAT_00585174,&local_74,0,0,0x400,auStack_64);
-    ((undefined4 (__stdcall *)(__typeof__(DAT_00585174), __typeof__(auStack_64 + -10), __typeof__(0), __typeof__(0), __typeof__(0x400), __typeof__(&local_7c)))(**(code **)(*DAT_00585174 + 0x14)))(DAT_00585174,auStack_64 + -10,0,0,0x400,&local_7c);
+    /* PATCH v1.01e: second colour-fill Blt of the scroll redraw (original 518319..518362). Ghidra lost
+     * 0x18 bytes of stack depth after the first Blt (a __stdcall COM call it treated as purging 0), so the
+     * rect and DDBLTFX pointers were shifted out of place (rect = _fr-0xc, fx = &local_7c) and the rect
+     * updates were dropped. The original rewrites the same rect (esp+0x1c) and reuses the same fx (esp+0x2c). */
+    local_74 = 0;
+    local_70 = *(int *)((int)this + 0x1f0) + 0x17f;
+    local_68 = *(int *)((int)this + 0x1f0) * 2 + 0x17f;
+    local_6c = *(int *)((int)this + 0x1ec) * 2 + 0x280;
+    ((undefined4 (__stdcall *)(__typeof__(DAT_00585174), __typeof__(&local_74), __typeof__(0), __typeof__(0), __typeof__(0x400), __typeof__(auStack_64)))(**(code **)(*DAT_00585174 + 0x14)))(DAT_00585174,&local_74,0,0,0x400,auStack_64);
     goto switchD_00517e2d_caseD_ff;
   case 6:
     iVar5 = *(int *)((int)this + 0x1ec);

@@ -104,11 +104,14 @@ LAB_004d1ee4:
   case 5:
     uVar3 = *(uint *)(*(int *)(*(int *)((int)param_1 + 0x80) + __BC(int, local_4) * 4) + 4);
     if ((uVar5 & 0x100) == 0) {
-      FUN_0053a090((undefined1 *)&DAT_005d5800,s__s__id__u__0055e414,uVar3);
+      /* PATCH v1.01e: the original pushes the id (local_4 index) as the %u argument before the branch (4d1f10);
+         Ghidra dropped it, so %u printed a stale stack word. */
+      FUN_0053a090((undefined1 *)&DAT_005d5800,s__s__id__u__0055e414,uVar3,__BC(int, local_4));
       FUN_004d1dd0(param_1,&DAT_005d5800);
       return;
     }
-    FUN_0053a090((undefined1 *)&DAT_005d5800,s___s__id__u__0055e420,uVar3);
+    /* PATCH v1.01e: same missing %u id argument (4d1f10). */
+    FUN_0053a090((undefined1 *)&DAT_005d5800,s___s__id__u__0055e420,uVar3,__BC(int, local_4));
     FUN_004d1dd0(param_1,&DAT_005d5800);
     return;
   case 6:

@@ -34,12 +34,15 @@ void __fastcall rb_004f3130(int param_1)
     if (a1 != (int *)0x0) {
       ((undefined4 (__stdcall *)(__typeof__(a1)))(**(code **)(*a1 + 8)))(a1);
     }
-    local_6c[3] = (uint)*(ushort *)(pbVar1 + 4);
+    /* PATCH v1.01e round 4: the original zeroes the DDSURFACEDESC (rep stosd at 4f3170) BEFORE it stores dwWidth
+     * (4f3176 'mov [esp+0x24],edx' = desc+0xc). The decompiled C stored the width first and then zeroed it, so
+     * CreateSurface got dwWidth = 0 with DDSD_WIDTH set. Found by dt/comptr_dt.py (pointer-arg memory compare). */
     puVar3 = local_6c;
     for (iVar2 = 0x1b; iVar2 != 0; iVar2 = iVar2 + -1) {
       *puVar3 = 0;
       puVar3 = puVar3 + 1;
     }
+    local_6c[3] = (uint)*(ushort *)(pbVar1 + 4);
     local_6c[2] = (uint)*(ushort *)(pbVar1 + 6);
     local_6c[0] = 0x6c;
     uStack_4 = 0x840;
@@ -49,7 +52,12 @@ void __fastcall rb_004f3130(int param_1)
     uStack_20 = 0x60;
     ((undefined4 (__stdcall *)(__typeof__(DAT_00584ab4), __typeof__(local_6c), __typeof__(a3), __typeof__(0)))(**(code **)(*DAT_00584ab4 + 0x18)))(DAT_00584ab4,local_6c,a3,0);
     ((undefined4 (__stdcall *)(__typeof__((int *)*a3)))(**(code **)(*(int *)*a3 + 0x6c)))((int *)*a3);
-    ((undefined4 (__stdcall *)(__typeof__((int *)*a3), __typeof__(8), __typeof__(auStack_72 + -6)))(**(code **)(*(int *)*a3 + 0x74)))((int *)*a3,8,auStack_72 + -6);
+    /* PATCH v1.01e: SetColorKey (original 4f31ca..4f31e3). The original builds DDCOLORKEY {low, high} =
+     * {pbVar1[3], pbVar1[3]} at esp+0xc (_fr+4) and passes its address. Ghidra lost 4 bytes of stack depth after
+     * the preceding 1-arg COM call, so the C passed _fr+0 and never wrote the key (garbage colour key). */
+    *(uint *)(_fr + 4) = (uint)pbVar1[3];
+    *(uint *)(_fr + 8) = (uint)pbVar1[3];
+    ((undefined4 (__stdcall *)(__typeof__((int *)*a3), __typeof__(8), __typeof__((uint *)(_fr + 4))))(**(code **)(*(int *)*a3 + 0x74)))((int *)*a3,8,(uint *)(_fr + 4));
   }
   return;
 #undef auStack_72

@@ -46,7 +46,11 @@ void lom_body_00539af0(unsigned p1, unsigned *pair, unsigned *result)
       "calll *0x68(%%eax)\n"
       "addl $8, %%esp\n"
       :
-      : [pair]"m"(pair), [a0]"m"(a0)
+      /* PATCH v1.01e round 4: was "m" constraints. clang addressed both as esp-relative memory, so after
+       * "pushl %[pair]" moved esp by 4, "pushl %[a0]" re-pushed pair (compiled body: pushl 0x10(%esp); pushl (%esp)).
+       * The SE translator got (pair, pair) instead of (ExceptionCode, pair) (original 539b70..539b7f).
+       * Register operands are not esp-relative; eax/ecx/edx are clobbers, so they are never chosen. */
+      : [pair]"r"(pair), [a0]"r"(a0)
       : "eax", "ecx", "edx", "memory"
     );
   }
