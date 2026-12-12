@@ -82,7 +82,9 @@ void __fastcall rb_0041ae90(int param_1)
       fVar1 = fVar1 + local_24;
       fVar2 = fVar1 - _DAT_0054d438;
       *(float *)(param_1 + 0x59c) = fVar1;
-      if (fVar2 < *(float *)(param_1 + 0x5a8)) {
+      /* PATCH v1.01d: orig 41af5e fcompp; test ah,1 also takes +0x5a8 when unordered (NaN). */
+      if ((__LOM_ISNAN(fVar2) || __LOM_ISNAN(*(float *)(param_1 + 0x5a8))) ||
+          fVar2 < *(float *)(param_1 + 0x5a8)) {
         fVar2 = *(float *)(param_1 + 0x5a8);
       }
       fVar1 = (fVar1 - *(float *)(param_1 + 0x5a8)) * _DAT_0054d43c;
@@ -119,7 +121,8 @@ void __fastcall rb_0041ae90(int param_1)
         fVar2 = *(float *)(param_1 + 0x5a4);
       }
       *(float *)(param_1 + 0x5a4) = fVar2;
-      if (local_40 < fVar3) {
+      /* PATCH v1.01d: orig 41b077 fcomp; test ah,1 also updates when unordered (NaN). */
+      if ((__LOM_ISNAN(local_40) || __LOM_ISNAN(fVar3)) || local_40 < fVar3) {
         local_40 = fVar3;
       }
       if (fVar3 <= local_30) {

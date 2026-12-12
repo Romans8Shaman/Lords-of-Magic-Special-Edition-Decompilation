@@ -7,11 +7,14 @@
 #define FUN_004756f0 ((undefined4 (__cdecl *)(int))0x004756f0)
 
 
-static __inline__ undefined4 lom_hrcheck(int hr)
+static __inline__ undefined4 lom_hrcheck(int hr, const char *msg)
 {
-  /* 004756f0 is cdecl 1-arg. Original call sites do `push hr; call; add esp, 8`.
-   * Keep the C call convention-correct; stackpad_dt absorbs the orig overshoot. */
-  return FUN_004756f0(hr);
+  /* 004756f0 is cdecl; it reads only hr. Original call sites push the error
+   * string BEFORE the COM method args, so after the __stdcall method pops its own
+   * args the string is 004756f0's 2nd stack arg, and `add esp, 8` removes both.
+   * PATCH v1.01d: pass the string here (not as an extra COM method arg), so the
+   * __stdcall method gets its real arg count and the stack stays balanced. */
+  return ((undefined4 (__cdecl *)(int, const char *))FUN_004756f0)(hr, msg);
 }
 
 #define FUN_004b69a0 ((undefined4 (__thiscall *)(void *, undefined4, undefined4, undefined4))0x004b69a0)
@@ -52,9 +55,11 @@ void __thiscall rb_0044acd0(void *this)
   if (dp == (int *)0x0) {
     return;
   }
-  hr = ((int (__stdcall *)(int *, int, undefined *, int, int, char *))(*(int *)(*dp + 0x30)))
-       (dp, 0, (undefined *)0x0044ac70, 0, 0, s_lpDirectPlay3A__gt_EnumPlayers_0_En_00556f8c);
-  hr = lom_hrcheck(hr);
+  /* PATCH v1.01d: EnumPlayers/GetPlayerData/SetPlayerData take 5 dwords; the error
+   * string is 004756f0's 2nd arg (original: pushed first, removed by add esp, 8). */
+  hr = ((int (__stdcall *)(int *, int, undefined *, int, int))(*(int *)(*dp + 0x30)))
+       (dp, 0, (undefined *)0x0044ac70, 0, 0);
+  hr = lom_hrcheck(hr, s_lpDirectPlay3A__gt_EnumPlayers_0_En_00556f8c);
   if (*(int *)((int)this + 8) <= 0) {
     goto after_loop;
   }
@@ -66,9 +71,9 @@ void __thiscall rb_0044acd0(void *this)
     player_id = *pidp;
     flag = 0x25;
     dp = *(int **)((int)this + 0x4a0);
-    hr = ((int (__stdcall *)(int *, int, int *, int *, int, char *))(*(int *)(*dp + 0x50)))
-         (dp, player_id, data, &size, 1, s_lpDirectPlay3A__gt_GetPlayerData_aP_00556f48);
-    result = hr = lom_hrcheck(hr);
+    hr = ((int (__stdcall *)(int *, int, int *, int *, int))(*(int *)(*dp + 0x50)))
+         (dp, player_id, data, &size, 1);
+    result = hr = lom_hrcheck(hr, s_lpDirectPlay3A__gt_GetPlayerData_aP_00556f48);
 
     /* Original tests the player-id slot pointer; only the this==-0x124 case is 0. */
     if (pidp == (int *)0x0) {
@@ -106,9 +111,9 @@ void __thiscall rb_0044acd0(void *this)
       if (0 < found) {
         dp = *(int **)((int)this + 0x4a0);
         size = 0x25;
-        hr = ((int (__stdcall *)(int *, int, char *, int, int, char *))(*(int *)(*dp + 0x74)))
-             (dp, player_id, namebuf, 0x25, 1, s_lpDirectPlay3A__gt_SetPlayerData_00556f04);
-        hr = lom_hrcheck(hr);
+        hr = ((int (__stdcall *)(int *, int, char *, int, int))(*(int *)(*dp + 0x74)))
+             (dp, player_id, namebuf, 0x25, 1);
+        hr = lom_hrcheck(hr, s_lpDirectPlay3A__gt_SetPlayerData_00556f04);
         OutputDebugStringA(s_ODS_found_00556ed4);
       }
       else {

@@ -68,6 +68,7 @@ void __fastcall rb_00421180(int *param_1)
   int iVar10;
   longlong lVar11;
   float *pfVar12;
+  volatile float fDist; /* PATCH v1.01d: orig [esp+0x14] float spill of the fsqrt result */
   uchar _fr[0x60] __attribute__((aligned(8))); /* stack frame: locals at Ghidra offsets */
   typedef float _t_local_58;
   typedef float _t_local_54;
@@ -150,6 +151,20 @@ void __fastcall rb_00421180(int *param_1)
     puVar2 = FUN_004c6fc0();
     FUN_004a6700(puVar2,pfVar12,iVar4,iVar5,(int)piVar6);
   }
+  /* PATCH v1.01d: orig 421371..4213b3 computes the distance BEFORE these calls and
+   * stores it as a 32-bit float (fstp dword [esp+0x14]); the product below then uses
+   * that rounded float (fild; fmul dword). Keeping it in x87 precision made __ftol
+   * differ by 1 on some inputs (difftest trial 968, field +0x540). */
+  {
+    /* Same operation order as the original: two differences are also spilled as floats
+     * (fst dword [esp+0x10] / [esp+0x14]) and multiplied by those rounded copies. */
+    float10 dB = (float10)local_58 - (float10)local_2c;
+    float10 dA = (float10)local_54 - (float10)local_28;
+    float10 dC = (float10)local_50 - (float10)local_24;
+    volatile float fB = (float)dB;
+    volatile float fA = (float)dA;
+    fDist = (float)SQRT((dB * (float10)fB + dA * (float10)fA) + dC * dC);
+  }
   FUN_0041ebb0(param_1,0);
   uVar8 = FUN_0047d680(0);
   FUN_004b02c0(param_1 + 0x157,uVar8);
@@ -164,10 +179,7 @@ void __fastcall rb_00421180(int *param_1)
   if (((iVar4 != 1) || (iVar4 = FUN_00420560((int)param_1), iVar4 == 0)) ||
      (iVar4 = FUN_00420490((int)param_1), iVar4 != 0)) {
     iVar4 = FUN_004209c0((int)param_1);
-    lVar11 = __ftol((float10)iVar4 *
-                    (float10)SQRT((local_50 - local_24) * (local_50 - local_24) +
-                                  (local_54 - local_28) * (local_54 - local_28) +
-                                  (local_58 - local_2c) * (local_58 - local_2c)));
+    lVar11 = __ftol((float10)iVar4 * (float10)fDist);
     param_1[0x150] = (int)lVar11;
     if (0 < (int)lVar11) goto LAB_00421440;
   }
@@ -184,16 +196,20 @@ LAB_00421440:
     param_1[0x14f] = *(int *)(uVar8 + 0x53c);
     param_1[0x150] = *(int *)(uVar8 + 0x540);
   }
-  fVar1 = (float)param_1[0x169] + (float)param_1[0x16a];
+  /* PATCH v1.01d: the four unit fields +0x59c..+0x5a8 are floats (orig fld/fadd/fcom);
+   * read their bits as float, not int-to-float conversions. */
+  fVar1 = __BC(float, param_1[0x169]) + __BC(float, param_1[0x16a]);
   param_1[0x16a] = __BC(int, fVar1);
   param_1[0xc] = param_1[0xc] | 0x10;
-  if ((!__LOM_ISNAN(fVar1) && !__LOM_ISNAN((float)param_1[0x167])) && (float)param_1[0x167] <= fVar1) {
-    if ((!__LOM_ISNAN(fVar1) && !__LOM_ISNAN((float)param_1[0x168])) && (float)param_1[0x168] < fVar1) {
+  if ((!__LOM_ISNAN(fVar1) && !__LOM_ISNAN(__BC(float, param_1[0x167]))) && __BC(float, param_1[0x167]) <= fVar1) {
+    if ((!__LOM_ISNAN(fVar1) && !__LOM_ISNAN(__BC(float, param_1[0x168]))) && __BC(float, param_1[0x168]) < fVar1) {
       param_1[0x16a] = param_1[0x168];
     }
   }
   else {
-    param_1[0x16a] = param_1[0x167];
+    /* PATCH v1.01d: raw dword copy like orig 4214c3 mov eax,[esi+0x59c]; volatile keeps
+     * clang from reusing the x87-loaded float (an fld/fstp round trip quiets an SNaN). */
+    param_1[0x16a] = *(volatile int *)(param_1 + 0x167);
   }
   if (param_1[0x14e] < 0) {
     FUN_0041ae90((int)param_1);

@@ -2,6 +2,41 @@
 
 Lords of Magic Special Edition 3.01 (`lomse.exe`, md5 `92a0d830e54a9d2934bb3e9b71dcad80`) rebuilt from source.
 
+## v1.01d — Original-Game Search Bug and Rebuild Accuracy Fixes
+
+Official image: standalone `lomse_sa.exe` 1.01d, md5 `0df16402ae55cf1fbffc563aa23772f4`,
+SHA256 `7efbfd84dcf20d8d855ed021b5acb07eba253f712efad102ae86af75c1029a59`
+(3255808 bytes). Hookset `hookset_r149.txt` (unchanged, 6,777 entries). Official
+compiler: llvm-mingw 20261104 (msvcrt, clang 23.1.5). No new PE imports.
+The sidecar `lomse_sa.exe.manifest` is unchanged.
+
+### Original-game bug fix
+
+**Search miss read an uninitialised stack slot (`004e74d0`).** The search over
+`DAT_00584610` from `param_2` to slot 0x1f stores its result only on a hit
+(4e76ed). On a miss the original loads the never-written slot `[esp+0x10]`
+(4e7523, 4e755d) and branches on it (`cmp edi,-1`). `found` now starts at `-1`,
+so a miss always takes the `found == -1` path. The hit path is unchanged.
+The original-game fixes in `004d2180` (uninitialised local) and `004a9220`
+(divide by zero) from earlier builds are still in.
+
+### Rebuild fixes versus v1.01c (7 fixes across 5 functions)
+
+- **`00421180`:** the unit float fields `+0x59c..+0x5a8` were converted from
+  their raw integer bit patterns instead of being read as floats (for example
+  `10.0 + 1.0` clamped to 0..100 gave `100.0`, not `11.0`); and the distance
+  square root now rounds to 32-bit float as the original does.
+- **`0044b210`, `0044acd0`:** removed an extra stack argument on the DirectPlay
+  `Send`, `EnumPlayers`, `GetPlayerData` and `SetPlayerData` calls (4 bytes left
+  on the stack per call).
+- **`0041ae90` (2 sites), `00519b30` (1 site):** x87 compares now take the same
+  branch as the original MSVC code when an operand is NaN.
+
+Verification: all C objects compile with 0 warnings and 0 errors; equivalence
+suite OVERALL PASS; `difftest` 1,000 trials with 0 mismatches per fixed rebuild
+function plus targeted edge cases; `004e74d0` matches the original on the hit
+path and on the miss path once the original's stale slot is set to `-1`.
+
 ## v1.01c — Sound Debug Log Fix
 
 Official image: standalone `lomse_sa.exe` 1.01c, md5 `fb00fde2447e41e5a4311a16dd3fb8b3`,

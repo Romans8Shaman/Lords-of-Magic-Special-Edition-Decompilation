@@ -94,7 +94,9 @@ undefined4 __thiscall rb_00519b30(void *this,int param_1)
               fVar8 = (float10)fStack_b0 * (float10)_DAT_00587728 +
                       (float10)fStack_ac * (float10)_DAT_0058772c +
                       (float10)fStack_a8 * (float10)_DAT_00587730;
-              if (fVar8 < (float10)_DAT_0054e9a0) {
+              /* PATCH v1.01d: orig 519c80 fcom; test ah,1 takes the __ftol path when unordered (NaN). */
+              if ((__LOM_ISNAN(fVar8) || __LOM_ISNAN((float10)_DAT_0054e9a0)) ||
+                  fVar8 < (float10)_DAT_0054e9a0) {
                 lVar9 = __ftol((float10)(*(int *)((int)this + 0x202a4) << 0x10) -
                                (float10)*(int *)((int)this + 0x202a8) * fVar8 *
                                (float10)_DAT_0054e998);

@@ -9,7 +9,16 @@ original, proven one function at a time, then a standalone relink.
 data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py`.
 Never write into vanilla `game/LoM`.
 
-**Current release:** v1.01c. It is built on v1.01b and has one change: the
+**Current release:** v1.01d. It is built on v1.01c. It fixes one
+original-game bug: in `004e74d0` a table search that found nothing read a
+never-written stack value instead of taking the clean "not found" path. It
+also fixes seven places where the rebuilt code did not match the original:
+four unit float fields read as integer bits and the distance square-root
+rounding (`00421180`), an extra argument on DirectPlay multiplayer calls
+(`0044b210`, `0044acd0`), and NaN float-comparison branches (`0041ae90`,
+`00519b30`). See `CHANGES.md` and `RELEASE_NOTES_v1.01d.md`.
+
+v1.01c was built on v1.01b and had one change: the
 leftover sound debug log (`lomse_sa_audio.log`) is removed. v1.01b wrote that
 file next to the exe on every sound play and file open, which the original game
 never does. The change is in `004fec80` only. See `CHANGES.md` and

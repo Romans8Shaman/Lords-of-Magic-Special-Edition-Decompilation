@@ -11,11 +11,14 @@
 #define FUN_004756f0 ((undefined4 (__cdecl *)(int))0x004756f0)
 
 
-static __inline__ undefined4 lom_hrcheck(int hr)
+static __inline__ undefined4 lom_hrcheck(int hr, const char *msg)
 {
-  /* 004756f0 is cdecl 1-arg. Original call sites do `push hr; call; add esp, 8`.
-   * Keep the C call convention-correct; stackpad_dt absorbs the orig overshoot. */
-  return FUN_004756f0(hr);
+  /* 004756f0 is cdecl; it reads only hr. Original call sites push the error
+   * string BEFORE the COM method args, so after the __stdcall method pops its own
+   * args the string is 004756f0's 2nd stack arg, and `add esp, 8` removes both.
+   * PATCH v1.01d: pass the string here (not as an extra COM method arg), so the
+   * __stdcall method gets its real arg count and the stack stays balanced. */
+  return ((undefined4 (__cdecl *)(int, const char *))FUN_004756f0)(hr, msg);
 }
 
 #define FUN_004b6f50 ((undefined4 (__thiscall *)(void *, int))0x004b6f50)
@@ -81,16 +84,16 @@ undefined4 __thiscall rb_0044b210(void *this,int param_1,int param_2)
       }
       else {
         _DAT_00579268 = 1;
-        send_result = ((int (__stdcall *)(int *, undefined4, int, int, int, undefined4, char *))
+        send_result = ((int (__stdcall *)(int *, undefined4, int, int, int, undefined4))
                        (**(code **)(**(int **)((int)this + 0x4a0) + 0x68)))
                       (*(int **)((int)this + 0x4a0),
                        *(undefined4 *)((int)this + 0x2c4),
                        *player,
                        9,
                        param_1,
-                       *(undefined4 *)(param_1 + 0x101),
-                       s_lpDirectPlay3A__gt_Send_ThisCompute_00557224);
-        send_result = lom_hrcheck(send_result);
+                       *(undefined4 *)(param_1 + 0x101));
+        /* PATCH v1.01d: IDirectPlay3A::Send takes 6 dwords; the string goes to 004756f0. */
+        send_result = lom_hrcheck(send_result, s_lpDirectPlay3A__gt_Send_ThisCompute_00557224);
         _DAT_00579268 = 0;
       }
       if (send_result == 1) {

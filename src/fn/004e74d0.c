@@ -23,7 +23,7 @@ void __thiscall rb_004e74d0(void *this,int param_1,int param_2)
   int iVar4;
   int iVar5;
   int iVar6;
-  int found;
+  int found = -1;
   int cur;
   undefined4 *puVar7;
   undefined4 *puVar8;
@@ -38,7 +38,10 @@ void __thiscall rb_004e74d0(void *this,int param_1,int param_2)
 #define local_508 (*(_t_local_508 *)(_fr + 0xe8))
 
   iVar5 = (&DAT_00584610)[param_1];
-  /* found is deliberately not initialized: a miss uses the stale stack slot, as the original does. */
+  /* PATCH v1.01d: original-game bug fix. On a search miss (no slot from param_2..0x1f
+     in DAT_00584610 is != -1) the original read the never-written stack slot [esp+0x10]
+     and branched on that stale value. found now starts at -1, so a miss cleanly takes
+     the found == -1 path. The hit path is unchanged. */
   if (param_2 < 0x20) {
     piVar1 = &DAT_00584610 + param_2;
     cur = param_2;
