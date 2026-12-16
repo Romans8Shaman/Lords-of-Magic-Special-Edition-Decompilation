@@ -7,7 +7,7 @@ You need a legitimate copy of Lords of Magic Special Edition. This release is no
 ## Which version to use
 
 - **All Fixes (default, recommended).** v1.01e plus the new maximum-health crash fix, so it has the 7 rebuild fixes and 20 fixes for bugs that were already in the original 1998 game. This is the version on the `main` branch (tag `v1.01f`) and in `Ready to Play/`.
-- **Rebuild-Fixes Only.** Unchanged from v1.01e. It has only the 7 rebuild fixes and behaves like the original 1998 game, including this crash. It is the tag `v1.01e-port-only` and is in `Ready to Play - Rebuild-Fixes Only/` on `main`. Use the v1.01e download `LordsOfMagicSE_v1.01e_RebuildFixesOnly.zip`; there is no new Rebuild-Fixes Only download for v1.01f.
+- **Rebuild-Fixes Only.** Unchanged from v1.01e. It has only the 7 rebuild fixes and behaves like the original 1998 game, including this crash. It is the tag `v1.01e-port-only` and is in `Ready to Play - Rebuild-Fixes Only/` on `main`. The Rebuild-Fixes Only download for v1.01f is `LordsOfMagicSE_v1.01f_RebuildFixesOnly.zip`; its content is the same as the v1.01e download `LordsOfMagicSE_v1.01e_RebuildFixesOnly.zip`, only the file name changed.
 
 ## What is new in v1.01f (All Fixes only)
 
