@@ -138,7 +138,8 @@ void __cdecl rb_004e80a0(void *vm)
   iVar2 = *(int *)((int)this_00 + 0x54) + -1;
   *(int *)((int)this_00 + 0x54) = iVar2;
   *(undefined4 *)(iVar1 + iVar2 * 8) = 1;
-  *(int *)(iVar1 + 4 + iVar2 * 8) = (int)(uStack_1c * 100) / (int)vm;
+  /* sweep4 fix (all-fixes only): max HP 0 -> 0% instead of divide by zero */
+  *(int *)(iVar1 + 4 + iVar2 * 8) = ((int)vm == 0) ? 0 : (int)(uStack_1c * 100) / (int)vm;
   return;
 #undef uStack_1c
 #undef iStack_18

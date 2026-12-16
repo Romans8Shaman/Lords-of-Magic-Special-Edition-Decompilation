@@ -2,6 +2,28 @@
 
 Lords of Magic Special Edition 3.01 (`lomse.exe`, md5 `92a0d830e54a9d2934bb3e9b71dcad80`) rebuilt from source.
 
+## v1.01f — Maximum Health Crash Fix (All Fixes)
+
+Same compiler and hookset as v1.01e (llvm-mingw 20261104, `hookset_r149.txt`,
+6,777 entries). No new PE imports. The sidecar `lomse_sa.exe.manifest` is unchanged.
+
+- **All Fixes (default, tag `v1.01f`, `Ready to Play/`):** `lomse_sa.exe` SHA256
+  `80570bbad0050fa5a0839dbced89e9f65219eae6414154b76a113a1bd76088f2`.
+  v1.01e All Fixes plus 1 original-game fix.
+- **Rebuild-Fixes Only (tag `v1.01e-port-only`, `Ready to Play - Rebuild-Fixes Only/`):**
+  unchanged from v1.01e; `lomse_sa.exe` SHA256 `73958d0fbb992036c80d7ab3761aa9548ffe9a5ae71341785e8e17da35f50761`.
+  7 rebuild fixes only; behaves like the original game.
+
+### Original-game fix (All Fixes only)
+
+- **Maximum health of 0 (`00404ae0`, `004268b0`, `00521f30` x2, `004e80a0`).** Three Order artifacts, the Grail Shield, the Pure Sword and the Sword of Advent, each cut 10 points off the maximum health of an Order warrior who is not the item's own hero. The item scripts keep current health at 1 or more, but nothing stops maximum health from reaching 0. When maximum health is 0, the health-percentage code divides by zero and the game crashes. The percentage is worked out in five places: `00404ae0` (tactical combat, the "below 20%" test), `004268b0` (script check `needhealing?`), `00521f30` (two places; the health-percent stat) and `004e80a0` (script command `getaveunithealth`). In All Fixes, when the maximum health used as the divisor is 0, the percentage is taken as 0% (badly hurt) instead of dividing, so the game keeps running. When maximum health is not 0, the result is the same as before.
+
+In the original game, putting on the Grail Shield lowered an Order warrior's maximum health from 36 to 26, and the Pure Sword lowered it from 26 to 16. By the game's data, a level-1 Yeoman Lord (20 maximum health) wearing the shield and one of the swords would land on exactly 0; this was worked out from the numbers, not played. With other starting values the maximum can go below 0 instead (for example a level-1 Paladin reaches -6). That does not crash, and it was not changed.
+
+Verification: the rebuilt exe is byte-for-byte the tested fix exe; all C objects compile
+with 0 warnings and 0 errors; equivalence suite OVERALL PASS. The `v1.01e-port-only` tag
+still rebuilds byte-for-byte to its v1.01e exe. Not tested on real Windows 11 or in live multiplayer.
+
 ## v1.01e — Rebuild and Original-Game Bug Fixes (two versions)
 
 Two images, same compiler and hookset as v1.01d (llvm-mingw 20261104, `hookset_r149.txt`,

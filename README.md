@@ -9,13 +9,21 @@ original, proven one function at a time, then a standalone relink.
 data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py`.
 Never write into vanilla `game/LoM`.
 
-**Current release:** v1.01e. It is built on v1.01d and comes in two
-versions. **All Fixes** (the default, in `Ready to Play/`) fixes seven more
+**Current release:** v1.01f. It is built on v1.01e and fixes one more
+bug that was already in the original 1998 game: cursed Order artifacts
+(the Grail Shield, the Pure Sword and the Sword of Advent) can push an
+Order warrior's maximum health down to 0, and the game then divides by
+zero and crashes. **All Fixes** (the default, in `Ready to Play/`) has
+this fix. **Rebuild-Fixes Only** (in `Ready to Play - Rebuild-Fixes Only/`,
+tag `v1.01e-port-only`) is unchanged from v1.01e and behaves like the
+original game. See `CHANGES.md` and `RELEASE_NOTES_v1.01f.md`.
+
+v1.01e was built on v1.01d and came in two
+versions. **All Fixes** fixed seven more
 places where the rebuilt code did not match the original, plus 19 bugs that
 were already in the original 1998 game (mostly crashes or memory overwrites
 on bad input such as damaged saves, bad script ids or long chat lines).
-**Rebuild-Fixes Only** (in `Ready to Play - Rebuild-Fixes Only/`, tag
-`v1.01e-port-only`) has just the seven rebuild fixes and behaves like the
+**Rebuild-Fixes Only** had just the seven rebuild fixes and behaved like the
 original game. See `CHANGES.md` and `RELEASE_NOTES_v1.01e.md`.
 
 v1.01d was built on v1.01c. It fixed one

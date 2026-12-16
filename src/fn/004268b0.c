@@ -62,7 +62,8 @@ void __cdecl rb_004268b0(void *vm)
   if (iVar2 != 0) {
     FUN_00522000((void *)(iStack_14 + 0xc4 + (int)vm * 0x4c),&iStack_10,aiStack_c);
     pvVar1 = DAT_005a7b78;
-    if ((iStack_10 * 100) / aiStack_c[0] < __BC(int, fVar5)) {
+    /* sweep4 fix (all-fixes only): max HP 0 divided by zero; treat as 0% */
+    if (((aiStack_c[0] == 0) ? 0 : (iStack_10 * 100) / aiStack_c[0]) < __BC(int, fVar5)) {
       if (*(int *)((int)DAT_005a7b78 + 0x54) != 0) {
         iVar3 = *(int *)((int)DAT_005a7b78 + 0x54) + -1;
         *(int *)((int)DAT_005a7b78 + 0x54) = iVar3;

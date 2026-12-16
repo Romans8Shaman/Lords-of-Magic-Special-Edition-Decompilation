@@ -85,7 +85,8 @@ LAB_00404c2a:
       if (bVar2) goto LAB_00404c3e;
       FUN_00522000((void *)(iVar3 + 0xc4),&param_2,&iStack_8);
       bVar2 = false;
-      if ((param_2 * 100) / iStack_8 < 0x14) goto LAB_00404c2a;
+      /* sweep4 fix (all-fixes only): max HP 0 (e.g. cursed Order artifacts on a 20-HP lord) divided by zero; treat as 0% */
+      if (((iStack_8 == 0) ? 0 : (param_2 * 100) / iStack_8) < 0x14) goto LAB_00404c2a;
     }
   }
   if (!bVar2) {

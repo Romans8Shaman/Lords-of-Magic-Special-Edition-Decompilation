@@ -30,7 +30,8 @@ int __fastcall rb_00521f30(int *param_1)
   if (uVar3 == 0) {
     iVar6 = param_1[1];
     if (0 < *(int *)(iVar2 + 0xec)) {
-      return (iVar6 * 100) / (int)local_4;
+      /* sweep4 fix (all-fixes only): max HP 0 -> 0% instead of divide by zero */
+      return ((int)local_4 == 0) ? 0 : (iVar6 * 100) / (int)local_4;
     }
   }
   else {
@@ -46,7 +47,7 @@ int __fastcall rb_00521f30(int *param_1)
       } while (iVar6 != 0);
     }
     param_1[1] = iVar5;
-    iVar6 = (iVar5 * 100) / (*(int *)(iVar2 + 0x120) * (int)local_4);
+    iVar6 = ((*(int *)(iVar2 + 0x120) * (int)local_4) == 0) ? 0 : (iVar5 * 100) / (*(int *)(iVar2 + 0x120) * (int)local_4);
   }
   return iVar6;
 #undef local_4
