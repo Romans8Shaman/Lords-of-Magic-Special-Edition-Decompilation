@@ -7,10 +7,10 @@ Lords of Magic Special Edition 3.01 (`lomse.exe`, md5 `92a0d830e54a9d2934bb3e9b7
 Same compiler and hookset as v1.01e (llvm-mingw 20261104, `hookset_r149.txt`,
 6,777 entries). No new PE imports. The sidecar `lomse_sa.exe.manifest` is unchanged.
 
-- **All Fixes (default, tag `v1.01f`, `Ready to Play/`):** `lomse_sa.exe` SHA256
+- **All Fixes (default, tag `v1.01f`, `Ready to Play/All Fixes/`):** `lomse_sa.exe` SHA256
   `80570bbad0050fa5a0839dbced89e9f65219eae6414154b76a113a1bd76088f2`.
   v1.01e All Fixes plus 1 original-game fix.
-- **Rebuild-Fixes Only (tag `v1.01e-port-only`, `Ready to Play - Rebuild-Fixes Only/`):**
+- **Rebuild-Fixes Only (tag `v1.01e-port-only`, `Ready to Play/Rebuild-Fixes Only/`):**
   unchanged from v1.01e; `lomse_sa.exe` SHA256 `73958d0fbb992036c80d7ab3761aa9548ffe9a5ae71341785e8e17da35f50761`.
   7 rebuild fixes only; behaves like the original game.
 
@@ -29,10 +29,10 @@ still rebuilds byte-for-byte to its v1.01e exe. Not tested on real Windows 11 or
 Two images, same compiler and hookset as v1.01d (llvm-mingw 20261104, `hookset_r149.txt`,
 6,777 entries). No new PE imports. The sidecar `lomse_sa.exe.manifest` is unchanged.
 
-- **All Fixes (default, tag `v1.01e`, `Ready to Play/`):** `lomse_sa.exe` SHA256
+- **All Fixes (default, tag `v1.01e`, `Ready to Play/All Fixes/`):** `lomse_sa.exe` SHA256
   `596c7c594f86c376f6823c0598e10bf26255bdbbbd3a019e12439f52a211cd02`.
   7 rebuild fixes plus 19 original-game fixes.
-- **Rebuild-Fixes Only (tag `v1.01e-port-only`, `Ready to Play - Rebuild-Fixes Only/`):**
+- **Rebuild-Fixes Only (tag `v1.01e-port-only`, `Ready to Play/Rebuild-Fixes Only/`):**
   `lomse_sa.exe` SHA256 `73958d0fbb992036c80d7ab3761aa9548ffe9a5ae71341785e8e17da35f50761`.
   7 rebuild fixes only; behaves like the original game.
 
@@ -550,12 +550,12 @@ via Steam) speaks the class and faith names on the same PC.
 
 ### What to install
 
-Copy `Ready to Play/lomse_sa.exe` and `Ready to Play/lomse_sa.exe.manifest`
+Copy `Ready to Play/All Fixes/lomse_sa.exe` and `Ready to Play/All Fixes/lomse_sa.exe.manifest`
 into the `English` folder of an installed Lords of Magic Special Edition
 (leave the original `lomse.exe` untouched; replace any older
 `lomse_sa.exe`). Turn off XP compatibility mode on `lomse_sa.exe` before
 testing. No Sierra registry keys and no CD are required. Follow
-`Ready to Play/HOW TO PLAY.txt`.
+`Ready to Play/All Fixes/HOW TO PLAY.txt`.
 
 ## What is in this tree
 
@@ -597,7 +597,7 @@ Official compiler: llvm-mingw 20261104 (`/opt/llvm-mingw`). From this directory:
 
     ./build.sh
 
-or `./build.sh hookset_r149.txt build/release`. `hookset_r149.txt` is the
+or `./build.sh research/hookset_r149.txt build/release`. `research/hookset_r149.txt` is the
 default if you just run `./build.sh`. Install the resulting `lomse_sa.exe` /
 `smackw32.dll` only into `game/LoM_rb` and `game/LoM_rb2`. For the harness,
 also copy vanilla `smackw32.dll` to `smackw32_orig.dll` in that English

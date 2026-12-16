@@ -22,7 +22,7 @@ import lomdb
 R = lomdb.ROOT
 ORIG = '/workspace/lom_project/game/LoM/English/lomse.exe'
 BIN = '/opt/llvm-mingw/bin/'
-GLOBALS = os.path.join(R, 'ghidra_out', 'globals.tsv')
+GLOBALS = os.path.join(R, 'research', 'ghidra_out', 'globals.tsv')
 IAT_TSV = os.path.join(R, 'src', 'imports', 'iat.tsv')
 OUT_R = os.path.join(R, 'src', 'rdata')
 OUT_D = os.path.join(R, 'src', 'data')

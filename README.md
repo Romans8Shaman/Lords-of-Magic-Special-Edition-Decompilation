@@ -4,7 +4,7 @@ Goal: C source for every function of Lords of Magic SE 3.01 `lomse.exe` that beh
 original, proven one function at a time, then a standalone relink.
 
 **Current entry point:** `./build.sh` produces `lomse_sa.exe` and `smackw32.dll` from source
-(official llvm-mingw 20261104, default hookset `hookset_r149.txt`). Equivalence checks:
+(official llvm-mingw 20261104, default hookset `research/hookset_r149.txt`). Equivalence checks:
 `python3 tools/equiv_suite.py --help`. Layout and release notes: `CHANGES.md`. Source-only
 data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py`.
 Never write into vanilla `game/LoM`.
@@ -13,10 +13,10 @@ Never write into vanilla `game/LoM`.
 bug that was already in the original 1998 game: cursed Order artifacts
 (the Grail Shield, the Pure Sword and the Sword of Advent) can push an
 Order warrior's maximum health down to 0, and the game then divides by
-zero and crashes. **All Fixes** (the default, in `Ready to Play/`) has
-this fix. **Rebuild-Fixes Only** (in `Ready to Play - Rebuild-Fixes Only/`,
+zero and crashes. **All Fixes** (the default, in `Ready to Play/All Fixes/`) has
+this fix. **Rebuild-Fixes Only** (in `Ready to Play/Rebuild-Fixes Only/`,
 tag `v1.01e-port-only`) is unchanged from v1.01e and behaves like the
-original game. See `CHANGES.md` and `RELEASE_NOTES_v1.01f.md`.
+original game. See `CHANGES.md` and `docs/release-notes/RELEASE_NOTES_v1.01f.md`.
 
 v1.01e was built on v1.01d and came in two
 versions. **All Fixes** fixed seven more
@@ -24,7 +24,7 @@ places where the rebuilt code did not match the original, plus 19 bugs that
 were already in the original 1998 game (mostly crashes or memory overwrites
 on bad input such as damaged saves, bad script ids or long chat lines).
 **Rebuild-Fixes Only** had just the seven rebuild fixes and behaved like the
-original game. See `CHANGES.md` and `RELEASE_NOTES_v1.01e.md`.
+original game. See `CHANGES.md` and `docs/release-notes/RELEASE_NOTES_v1.01e.md`.
 
 v1.01d was built on v1.01c. It fixed one
 original-game bug: in `004e74d0` a table search that found nothing read a
@@ -33,13 +33,13 @@ also fixes seven places where the rebuilt code did not match the original:
 four unit float fields read as integer bits and the distance square-root
 rounding (`00421180`), an extra argument on DirectPlay multiplayer calls
 (`0044b210`, `0044acd0`), and NaN float-comparison branches (`0041ae90`,
-`00519b30`). See `CHANGES.md` and `RELEASE_NOTES_v1.01d.md`.
+`00519b30`). See `CHANGES.md` and `docs/release-notes/RELEASE_NOTES_v1.01d.md`.
 
 v1.01c was built on v1.01b and had one change: the
 leftover sound debug log (`lomse_sa_audio.log`) is removed. v1.01b wrote that
 file next to the exe on every sound play and file open, which the original game
 never does. The change is in `004fec80` only. See `CHANGES.md` and
-`RELEASE_NOTES_v1.01c.md`.
+`docs/release-notes/RELEASE_NOTES_v1.01c.md`.
 
 v1.01b built on the v1.01a release and added
 six fixes versus that image. The visible one is a missing fortress
@@ -49,7 +49,7 @@ ambient-sound script command (`0047aa20`), a wrong debug-grid colour
 (`00504ce0`), a sound-buffer counter that subtracted the wrong
 field (`00478f60`, no gameplay effect), and an exact-match cleanup of
 the lighting-grid function (`00519b30`, no gameplay effect). See `CHANGES.md` and
-`RELEASE_NOTES_v1.01b.md` for the function-level notes.
+`docs/release-notes/RELEASE_NOTES_v1.01b.md` for the function-level notes.
 
 v1.01a fixed number formatting (`0053ca20`): values printed with `%g`
 had their decimal point shifted one place to the left (for example, 56
@@ -80,8 +80,23 @@ vanilla `smackw32.dll` md5 `069f9a1bb3a768e2e42ccd2b66c0f77d`. The tools default
 exports to `smackw32_orig.dll` (copy the vanilla DLL to that name next to the rebuilt
 `smackw32.dll`).
 
+## Folder layout
+
+- `README.md`, `CHANGES.md`, `build.sh`, `SHA256SUMS` – this guide, the change log,
+  the build script, and the checksum list.
+- `Ready to Play/` – the playable games: `All Fixes/` (the default) and
+  `Rebuild-Fixes Only/`, each with `lomse_sa.exe`, its `.manifest` and `HOW TO PLAY.txt`.
+- `src/` – the rebuilt game code.
+- `include/` – shared header files used when compiling `src/`.
+- `harness/` – source of the test DLL `smackw32.dll`, which `build.sh` also builds.
+- `tools/` – the build and check scripts.
+- `docs/release-notes/` – release notes.
+- `research/` – material kept for reference: the raw decompiler output
+  (`research/ghidra_out/`), the hookset (`research/hookset_r149.txt`, used by the build)
+  and older one-off scripts (`research/tools/`).
+
 ## Layout
-- `ghidra_out/` – exported by `ghidra_scripts/ExportRebuildInfo.java` + `ExportExternals.java`
+- `research/ghidra_out/` – exported by `ghidra_scripts/ExportRebuildInfo.java` + `ExportExternals.java`
   (read-only on the Ghidra project): `funcs.tsv`, `globals.tsv`, `externals.tsv`, `types.h`,
   `code/<addr>.c` (raw decomp), `overrides.tsv`.
 - `include/lom.h` – prelude: Ghidra types, CONCAT/SUB/ZEXT/CARRY helpers, minimal Win32 types.
@@ -93,11 +108,15 @@ exports to `smackw32_orig.dll` (copy the vanilla DLL to that name next to the re
 - `src/rawtext` – remaining `.text` gaps (padding, jump tables, mid-entry tails) as assemblable bytes.
 - `harness/` – `hook.c` (proxy `smackw32.dll` that patches rebuilt functions into `lomse.exe` at load)
   and `smackw32.def` (forwards all 39 exports to `smackw32_orig.dll`).
-- `hookset_r149.txt` – official hookset (6777 entries: 6123 fn + 3 asmfn + 651 asm; same
+- `research/hookset_r149.txt` – official hookset (6777 entries: 6123 fn + 3 asmfn + 651 asm; same
   membership as r142 / r141 / r140). Sidecar `lomse_sa.exe.manifest` (dpiAware,
   supportedOS Win10/11) is shipped next to the exe, not embedded, so vanilla `.rsrc`
   stays byte-identical.
-- `tools/` – pipeline (below), including `tools/test_0053cff0.py` (native `_output` difftest).
+- `tools/` – the scripts `build.sh` and the equivalence check run (see Pipeline below).
+- `research/tools/` – one-off analysis, test and debug scripts from development,
+  including `research/tools/test_0053cff0.py` (native `_output` difftest). Not needed to build.
+- `docs/release-notes/` – the notes for each release (v1.01b to v1.01f).
+- `SHA256SUMS` – SHA256 of every file in this tree, to check a download is complete.
   `build/` – objects, test DLLs, reports (regenerable; not required in a clean checkout).
 
 ## How to build
@@ -106,7 +125,7 @@ Official compiler: llvm-mingw 20261104 (`/opt/llvm-mingw`). From this directory:
 
     ./build.sh
 
-or `./build.sh hookset_r149.txt build/release`. Install the resulting `lomse_sa.exe` /
+or `./build.sh research/hookset_r149.txt build/release`. Install the resulting `lomse_sa.exe` /
 `smackw32.dll` only into `game/LoM_rb` and `game/LoM_rb2`. The harness also needs
 `smackw32_orig.dll` (vanilla) in the same English directory.
 
@@ -132,8 +151,8 @@ python3 tools/cc.py asmfn
 python3 tools/cc.py rt
 SA_STRICT=0 SA_PE=1 SA_RAWSRC=... SA_RDATA=src/rdata/rdata.bin \
   SA_DATA=src/data/data.bin SA_RSRC=src/rsrc/rsrc.bin \
-  python3 tools/build_standalone.py hookset_r149.txt build/release/lomse_sa.exe
-python3 tools/build_harness.py hookset_r149.txt fn
+  python3 tools/build_standalone.py research/hookset_r149.txt build/release/lomse_sa.exe
+python3 tools/build_harness.py research/hookset_r149.txt fn
 ```
 
 Harness env vars: `LOMRB_HOOKS=none` (load but patch nothing), `LOMRB_SKIP=addr,addr`,
@@ -141,7 +160,7 @@ Harness env vars: `LOMRB_HOOKS=none` (load but patch nothing), `LOMRB_SKIP=addr,
 
 ## Equivalence
 
-`python3 tools/equiv_suite.py --exe lomse_sa.exe --hookset hookset_r149.txt` runs the
+`python3 tools/equiv_suite.py --exe lomse_sa.exe --hookset research/hookset_r149.txt` runs the
 section / thunk / hook-hit / no-original-`.text` checks (see `CHANGES.md` and
 `tools/equiv_*.py`). A live three-way compare of turn screenshots is
 `tools/equiv_threeway.py`. In-game tests must use copies (`LoM_rb` / `LoM_rb2` or isolated

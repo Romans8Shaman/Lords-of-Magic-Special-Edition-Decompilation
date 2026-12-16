@@ -2,7 +2,7 @@
 import os, re, csv, functools
 import pefile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GO = os.environ.get('LOM_GO') or os.path.join(ROOT, 'ghidra_out')
+GO = os.environ.get('LOM_GO') or os.path.join(ROOT, 'research', 'ghidra_out')
 EXE = '/workspace/lom_project/bin/lomse.exe' if os.path.exists('/workspace/lom_project/bin/lomse.exe') else '/workspace/lom_project/game/LoM/English/lomse.exe'
 BASE = 0x400000
 

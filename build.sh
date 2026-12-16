@@ -10,7 +10,7 @@ if [ ! -x "$CC" ]; then
   echo "official compiler not found: $CC (llvm-mingw 20261104)" >&2
   exit 1
 fi
-HS="${1:-hookset_r149.txt}"
+HS="${1:-research/hookset_r149.txt}"
 OUT="${2:-build/release}"
 mkdir -p "$OUT" build/rawbin build/harness build/obj/fn build/obj/asm build/obj/asmfn build/obj/rt
 
