@@ -9,7 +9,20 @@ original, proven one function at a time, then a standalone relink.
 data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py`.
 Never write into vanilla `game/LoM`.
 
-**Current release:** v1.01f. It is built on v1.01e and fixes one more
+**Current release:** v1.01g. It is built on v1.01f. In both versions it fixes
+one place where the rebuilt code did not match the original: the resource
+addition in `0050f290` read its five amounts shifted by 4 bytes, which could
+make computer players end a turn differently from the original game. **All Fixes**
+(the default, in `Ready to Play/All Fixes/`) also adds guards in `004a51c0` and
+`004e4900` for the division by zero that happens after a scenario map fails to
+load, for example the Life Quest, whose map file `map/life.lgd` is not included
+in the game. Those guards remove that division-by-zero crash, but the Life Quest
+still cannot start without its map file and the game still stops later.
+**Rebuild-Fixes Only** (in `Ready to Play/Rebuild-Fixes Only/`) has the resource
+fix and otherwise behaves like the original game. See `CHANGES.md` and
+`docs/release-notes/RELEASE_NOTES_v1.01g.md`.
+
+v1.01f was built on v1.01e and fixes one more
 bug that was already in the original 1998 game: cursed Order artifacts
 (the Grail Shield, the Pure Sword and the Sword of Advent) can push an
 Order warrior's maximum health down to 0, and the game then divides by
@@ -115,7 +128,7 @@ exports to `smackw32_orig.dll` (copy the vanilla DLL to that name next to the re
 - `tools/` – the scripts `build.sh` and the equivalence check run (see Pipeline below).
 - `research/tools/` – one-off analysis, test and debug scripts from development,
   including `research/tools/test_0053cff0.py` (native `_output` difftest). Not needed to build.
-- `docs/release-notes/` – the notes for each release (v1.01b to v1.01f).
+- `docs/release-notes/` – the notes for each release (v1.01b to v1.01g).
 - `SHA256SUMS` – SHA256 of every file in this tree, to check a download is complete.
   `build/` – objects, test DLLs, reports (regenerable; not required in a clean checkout).
 

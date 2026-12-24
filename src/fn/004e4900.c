@@ -41,7 +41,8 @@ void __cdecl rb_004e4900(void *vm)
     *(undefined4 *)((int)pvVar2 + 0x90) = 0xe;
   }
   else {
-    iVar3 = (int)vm % DAT_005ae9c4;
+    /* PATCH v1.01g: original-game bug fix. Guard against division by zero when no map is loaded (DAT_005ae9c4 <= 0). */
+    iVar3 = (DAT_005ae9c4 > 0) ? ((int)vm % DAT_005ae9c4) : 0;
     if (*(int *)((int)pvVar2 + 0x54) == 0) {
       *(undefined4 *)((int)pvVar2 + 0x90) = 3;
       FUN_004d4550(pvVar2);
@@ -55,7 +56,7 @@ void __cdecl rb_004e4900(void *vm)
       *(undefined4 *)(iVar1 + iVar4 * 8) = 1;
       *(int *)(iVar1 + 4 + iVar4 * 8) = iVar3;
     }
-    iVar3 = (int)vm / DAT_005ae9c4;
+    iVar3 = (DAT_005ae9c4 > 0) ? ((int)vm / DAT_005ae9c4) : 0;
     if (*(int *)((int)pvVar2 + 0x54) != 0) {
       iVar4 = *(int *)((int)pvVar2 + 0x54) + -1;
       *(int *)((int)pvVar2 + 0x54) = iVar4;

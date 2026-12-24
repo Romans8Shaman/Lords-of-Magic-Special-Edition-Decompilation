@@ -133,13 +133,14 @@ undefined4 __thiscall rb_0050f290(void *this, int *volatile param_1)
         if (*(int **)((int)this + 0x58) != (int *)0x0) {
           iVar5 = ((undefined4 (__thiscall *)(void *, __typeof__(auStack_14)))(**(code **)(**(int **)((int)this + 0x58) + 0x40)))(*(void **)((int)this + 0x58), auStack_14); /* HAND v76: Ghidra dropped `this` (ECX = this->+0x58), auStack_14 is the 1 stack arg */
           if (iVar5 != 0) {
-            iVar5 = -4 - (int)piVar6;
-            iVar4 = 5;
-            do {
-              *piVar6 = *piVar6 + *(int *)(auStack_14 + iVar5 + (int)piVar6);
-              piVar6 = piVar6 + 1;
-              iVar4 = iVar4 + -1;
-            } while (iVar4 != 0);
+            /* PATCH v1.01g: rebuild accuracy fix. In the original (0050f539..0050f55a)
+               the __thiscall vtable call pops its 4-byte stack argument, so the loop
+               adds the 5 dwords at [esp+0x30] (auStack_14[0..4]) into piVar6[0..4].
+               Ghidra missed the callee stack cleanup and emitted iVar5 = -4 - (int)piVar6,
+               reading auStack_14[-1..3] (stale stack dword + shifted elements, dropping [4]). */
+            for (iVar4 = 0; iVar4 < 5; iVar4++) {
+              piVar6[iVar4] += ((int *)auStack_14)[iVar4];
+            }
           }
         }
         return 1;
