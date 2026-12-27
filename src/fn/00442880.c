@@ -111,6 +111,14 @@ void __cdecl rb_00442880(void *vm)
     else {
       puVar3 = &DAT_005af194 + iVar2 * 0x1d84;
     }
+/* PATCH v1.01h (original-game fix): a building or unit whose owner is outside 0..15
+ * (neutral -1, or 16 and above) has no player record, and the original read the owner's
+ * resources through that NULL pointer and crashed. Use an all-zero stand-in record so the
+ * owner counts as having no resources and the function returns its normal results. */
+  if (puVar3 == (undefined *)0x0) {
+    static unsigned char lom_v101h_no_player[0x1d84];
+    puVar3 = (undefined *)lom_v101h_no_player;
+  }
     if (*(int *)(puVar3 + 0xd04) < 0) {
       iVar2 = 0;
     }

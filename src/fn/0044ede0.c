@@ -20,6 +20,11 @@ rb_0044ede0(void *this,undefined4 *param_1,int param_2,int param_3,int param_4)
   else {
     puVar2 = &DAT_005af194 + param_4 * 0x1d84;
   }
+  /* PATCH v1.01h (original-game fix): an owner outside 0..15 has no player record; the
+   * original read its resources through the NULL pointer. Report "cannot afford". */
+  if (puVar2 == (undefined *)0x0) {
+    return 0;
+  }
   piVar1 = FUN_0043d300(&DAT_005cd31c,param_2,*(int *)((int)this + 0x80),param_3);
   *param_1 = piVar1;
   if (piVar1 == (int *)0x0) {

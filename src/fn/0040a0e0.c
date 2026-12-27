@@ -68,7 +68,10 @@ int __thiscall rb_0040a0e0(void *this,int param_1)
         if ((__LOM_ISNAN(fVar8) || __LOM_ISNAN((float10)_DAT_0054d38c)) || fVar8 <= (float10)_DAT_0054d38c) {
           local_40 = 1;
           iVar2 = FUN_004a8b50(&DAT_005ae958,*(int *)(param_1 + 0x1c),*(int *)(iVar1 + 0x1c));
-          if (local_20[iVar2] == 0) {
+          /* PATCH v1.01h (original-game fix): 004a8b50 returns 8 when both objects are on the
+           * same tile; local_20 is int[8], so the original read and wrote one slot past it.
+           * Skip directions outside 0..7, as combat AI 00402020 already does. */
+          if ((uint)iVar2 < 8 && local_20[iVar2] == 0) {
             local_20[iVar2] = 1;
             iVar6 = 0;
             do {

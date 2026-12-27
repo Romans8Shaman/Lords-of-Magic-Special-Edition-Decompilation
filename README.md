@@ -9,7 +9,20 @@ original, proven one function at a time, then a standalone relink.
 data/header emitters: `tools/gen_rsrc.py`, `tools/gen_data.py`, `tools/gen_pe.py`.
 Never write into vanilla `game/LoM`.
 
-**Current release:** v1.01g. It is built on v1.01f. In both versions it fixes
+**Current release:** v1.01h. It is built on v1.01g. **All Fixes**
+(the default, in `Ready to Play/All Fixes/`) fixes five more bugs that were
+already in the original 1998 game: a crash when checking train or hire
+resources for a building or unit with an invalid owner, the later crash while
+setting up a quest whose map file is missing (such as the Life Quest, which
+still cannot start without its map file), a crash on the next end of turn
+after a damaged save fails to load, a write past the end of an array when
+cone targeting picks between objects on the same tile, and a save made during
+a battle (such as the Order Quest Pellinor encounter) that could not be
+loaded again. **Rebuild-Fixes Only** (in `Ready to Play/Rebuild-Fixes Only/`)
+is unchanged from v1.01g and otherwise behaves like the original game. See
+`CHANGES.md` and `docs/release-notes/RELEASE_NOTES_v1.01h.md`.
+
+v1.01g was built on v1.01f. In both versions it fixes
 one place where the rebuilt code did not match the original: the resource
 addition in `0050f290` read its five amounts shifted by 4 bytes, which could
 make computer players end a turn differently from the original game. **All Fixes**
@@ -128,7 +141,7 @@ exports to `smackw32_orig.dll` (copy the vanilla DLL to that name next to the re
 - `tools/` – the scripts `build.sh` and the equivalence check run (see Pipeline below).
 - `research/tools/` – one-off analysis, test and debug scripts from development,
   including `research/tools/test_0053cff0.py` (native `_output` difftest). Not needed to build.
-- `docs/release-notes/` – the notes for each release (v1.01b to v1.01g).
+- `docs/release-notes/` – the notes for each release (v1.01b to v1.01h).
 - `SHA256SUMS` – SHA256 of every file in this tree, to check a download is complete.
   `build/` – objects, test DLLs, reports (regenerable; not required in a clean checkout).
 

@@ -15,6 +15,13 @@ int __thiscall rb_004f6030(void *this,int param_1)
   int iVar4;
   int iVar5;
   
+  /* PATCH v1.01h (original-game fix): when a scenario map fails to load (for example the
+   * Life Quest, whose map file is missing) the object table at +0x8 is never allocated.
+   * Adding an object then wrote through that NULL table (crash at index 0xc8). Report
+   * "not added" (-1) instead. */
+  if (*(int *)((int)this + 8) == 0) {
+    return -1;
+  }
   iVar5 = *(int *)(param_1 + 0x28);
   if (*(int *)(param_1 + 4) == 8) {
     iVar3 = *(int *)((int)this + 0x24);

@@ -45,6 +45,13 @@ void __fastcall rb_004f5f40(int param_1)
   }
   *(undefined4 *)(param_1 + 0x10) = 0;
   *(undefined4 *)(param_1 + 0x14) = 0;
+  /* PATCH v1.01h (original-game fix): the table storage at +0x8 is freed above, but the
+   * scan range +0x24..+0x18 kept its old values. When a damaged save fails to load, the
+   * next end of turn scanned the freed table through the NULL pointer and crashed
+   * (004f7930, 004f7770, 004c5530 and similar scans). Mark the range empty. A later
+   * allocation (004f5db0) sets both values again. */
+  *(undefined4 *)(param_1 + 0x18) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x24) = 0;
   DAT_005788c0 = 0;
   if (((&DAT_005a8078)[DAT_005a7d8c * 0x100] != 3) && (DAT_005d3340 != 0)) {
     DAT_005d3344 = DAT_005d3340;

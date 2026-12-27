@@ -162,6 +162,14 @@ void __cdecl rb_00445390(void *vm)
           puVar8 = puStack_28;
         }
 LAB_00445685:
+        /* PATCH v1.01h (original-game fix): the building was found but its owner is outside
+         * 0..15, so puVar8 is NULL and the resource reads below crashed. Take the existing
+         * "cannot afford" exit instead. */
+        if (puVar8 == (undefined *)0x0) {
+          bVar3 = 0;
+          uVar7 = uStack_24;
+          goto LAB_004456e2;
+        }
         uStack_10 = (uint)(piVar5[3] <= this_00[0x38] * 0x100);
         bVar1 = piVar5[4] <= *(int *)(puVar8 + 0xcfc);
         uStack_24 = (uint)(piVar5[5] <= *(int *)(puVar8 + 0xd04));

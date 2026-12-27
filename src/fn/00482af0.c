@@ -42,6 +42,53 @@
 #define s_LS_USER_0055b178 (*(char (*)[])0x0055b178)
 #define s_LS_VER__0055b190 (*(char (*)[])0x0055b190)
 
+
+/* PATCH v1.01h (original-game fix): saving during a tactical battle (currentscreen 3) wrote the
+ * battle map and battle objects, for example the 48x48 map of the Order Quest Pellinor
+ * encounter, and that file could not be loaded again. Before a battle starts the game saves
+ * the strategic state to savegame/lastsave.lom (multisav/lastsave.lom in multiplayer), so a
+ * save requested during a battle now copies that snapshot to the requested file instead. */
+#define LOM_V101H_DAT_005a7d8c (*(int *)0x005a7d8c)
+#define LOM_V101H_DAT_005a8078 (*(undefined4 *)0x005a8078)
+#define LOM_V101H_DAT_005851a0 (*(int *)0x005851a0)
+#define LOM_V101H_CreateFileA (*(__typeof__(HANDLE (__stdcall *)(LPCSTR, DWORD, DWORD, void *, DWORD, DWORD, HANDLE)) *)0x0054d06c)
+#define LOM_V101H_ReadFile (*(__typeof__(BOOL (__stdcall *)(HANDLE, void *, DWORD, DWORD *, void *)) *)0x0054d1a8)
+#define LOM_V101H_WriteFile (*(__typeof__(BOOL (__stdcall *)(HANDLE, void *, DWORD, DWORD *, void *)) *)0x0054d0fc)
+#define LOM_V101H_CloseHandle (*(__typeof__(BOOL (__stdcall *)(HANDLE)) *)0x0054d054)
+static int lom_v101h_copy_file(LPCSTR src, LPCSTR dst)
+{
+  HANDLE in, out;
+  DWORD got, put;
+  int ok = 1;
+  static char buf[16384];
+  in = LOM_V101H_CreateFileA(src, 0x80000000, 1, 0, 3, 0x80, 0);
+  if (in == (HANDLE)-1) {
+    return 0;
+  }
+  out = LOM_V101H_CreateFileA(dst, 0x40000000, 0, 0, 2, 0x80, 0);
+  if (out == (HANDLE)-1) {
+    LOM_V101H_CloseHandle(in);
+    return 0;
+  }
+  for (;;) {
+    got = 0;
+    if (!LOM_V101H_ReadFile(in, buf, sizeof(buf), &got, 0)) {
+      ok = 0;
+      break;
+    }
+    if (got == 0) {
+      break;
+    }
+    put = 0;
+    if (!LOM_V101H_WriteFile(out, buf, got, &put, 0) || put != got) {
+      ok = 0;
+      break;
+    }
+  }
+  LOM_V101H_CloseHandle(in);
+  LOM_V101H_CloseHandle(out);
+  return ok;
+}
 #define LOM_SELF_00482af0 1
 undefined4 __thiscall rb_00482af0(void *this,LPCSTR param_1)
 
@@ -72,6 +119,12 @@ undefined4 __thiscall rb_00482af0(void *this,LPCSTR param_1)
 #define local_24c (*(_t_local_24c *)(_fr + 0x2c))
 #define local_248 (*(_t_local_248 *)(_fr + 0x30))
 
+  if ((&LOM_V101H_DAT_005a8078)[LOM_V101H_DAT_005a7d8c * 0x100] == 3 && param_1 != (LPCSTR)0x0) {
+    LPCSTR snap = LOM_V101H_DAT_005851a0 == 0 ? (LPCSTR)0x00573694 : (LPCSTR)0x005736ac;
+    if (param_1 != snap) {
+      return lom_v101h_copy_file(snap, param_1);
+    }
+  }
   piVar2 = (int *)FUN_00539610(param_1,&DAT_00556168);
   if (piVar2 != (int *)0x0) {
     if (*(int *)((int)this + 0x8c) != 7) {

@@ -13,6 +13,11 @@ void __fastcall rb_004f7800(int param_1)
   int *piVar1;
   int iVar2;
   
+  /* PATCH v1.01h (original-game fix): same freed object table as 004f7930 after a failed
+   * load of a damaged save. Skip the scan when the table at +0x8 is NULL. */
+  if (*(int *)(param_1 + 8) == 0) {
+    return;
+  }
   iVar2 = *(int *)(param_1 + 0x24);
   if (iVar2 <= *(int *)(param_1 + 0x18)) {
     do {

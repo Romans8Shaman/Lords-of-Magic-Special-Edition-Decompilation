@@ -10,6 +10,13 @@ void __fastcall rb_004f7930(int param_1)
   int *this;
   int iVar1;
   
+  /* PATCH v1.01h (original-game fix): after a damaged save fails to load (for example an
+   * LS_MULT chunk whose stored length runs past the real data), the object table at +0x8
+   * has been freed but the index range +0x24..+0x18 is still set. The next end of turn
+   * then read the table through the NULL pointer. Do nothing when there is no table. */
+  if (*(int *)(param_1 + 8) == 0) {
+    return;
+  }
   iVar1 = *(int *)(param_1 + 0x24);
   if (iVar1 <= *(int *)(param_1 + 0x18)) {
     do {

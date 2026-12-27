@@ -16,6 +16,12 @@ int __thiscall rb_004a8b50(void *this,int param_1,int param_2)
     return 8;
   }
   iVar1 = *(int *)((int)this + 0x6c);
+  /* PATCH v1.01h (original-game fix): when the map failed to load, the width (+0x6c) is 0
+   * and the divisions below crash. Return 8 ("no direction"), the value used for the
+   * same-tile case, which callers already treat as "no direction". */
+  if (iVar1 <= 0) {
+    return 8;
+  }
   uVar4 = param_2 % iVar1 - param_1 % iVar1;
   uVar3 = param_2 / iVar1 - param_1 / iVar1;
   if (*(int *)((int)this + 0x14) != 0) {
