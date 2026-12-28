@@ -117,6 +117,7 @@ exports to `smackw32_orig.dll` (copy the vanilla DLL to that name next to the re
 - `harness/` – source of the test DLL `smackw32.dll`, which `build.sh` also builds.
 - `tools/` – the build and check scripts.
 - `docs/release-notes/` – release notes.
+- `third_party_dll_decompiles/` – clean C reimplementations, build scripts, static analysis report, and verified rebuilt copies of `smackw32.dll` and `storm.dll`.
 - `research/` – material kept for reference: the raw decompiler output
   (`research/ghidra_out/`), the hookset (`research/hookset_r149.txt`, used by the build)
   and older one-off scripts (`research/tools/`).
@@ -191,3 +192,23 @@ section / thunk / hook-hit / no-original-`.text` checks (see `CHANGES.md` and
 `tools/equiv_*.py`). A live three-way compare of turn screenshots is
 `tools/equiv_threeway.py`. In-game tests must use copies (`LoM_rb` / `LoM_rb2` or isolated
 test trees), never vanilla `game/LoM`.
+
+## Third-Party DLL Decompilations (`smackw32.dll` and `storm.dll`)
+
+`third_party_dll_decompiles/` contains clean C reimplementations, build scripts, static analysis results, and verified rebuilt copies of the two third-party DLLs that `lomse.exe` loads:
+- `smackw32.dll` (Smacker video playback — verified across all 23 `.smk` movies, 8,481 frames, 0 mismatches).
+- `storm.dll` (MPQ archive reading and memory — verified across all 4,602 archive files, byte-identical).
+
+### How to use the rebuilt DLLs
+
+1. **Find your game folder:** Open the Lords of Magic Special Edition folder that contains `lomse.exe` (or `lomse_sa.exe`) and the original `smackw32.dll` and `storm.dll` (usually the `English` folder).
+2. **Back up the originals:** Move the original `smackw32.dll` and `storm.dll` to a backup folder, or rename them (for example, `smackw32.dll.orig` and `storm.dll.orig`).
+3. **Copy in the rebuilt DLLs:** Copy both files into that game folder keeping their exact filenames:
+   - `third_party_dll_decompiles/smackw32/build/smackw32.dll` -> `<game folder>/smackw32.dll`
+   - `third_party_dll_decompiles/storm/build/storm.dll` -> `<game folder>/storm.dll`
+4. **Launch the game normally:** Windows automatically looks in the game's own folder first for `smackw32.dll` and `storm.dll`, so the game loads the rebuilt DLLs on its own with no extra setup or changes to the `.exe`.
+
+**Notes:**
+- Both DLLs are a drop-in swap for single-player (campaigns, quests, battles, and all movies). Multiplayer networking is not implemented in the rebuilt `storm.dll`; keep the original `storm.dll` if you need multiplayer.
+- To switch back, remove the rebuilt DLLs and restore your backed-up originals.
+- See `third_party_dll_decompiles/README.md` for full build steps, verification details, and SHA-256 checksums, and `third_party_dll_decompiles/STATIC_ANALYSIS_REPORT.md` for the static analysis report.
