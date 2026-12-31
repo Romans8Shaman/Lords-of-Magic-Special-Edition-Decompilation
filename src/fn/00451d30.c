@@ -22,7 +22,10 @@ void __thiscall rb_00451d30(void *this,int param_1,int param_2)
     else {
       puVar2 = &DAT_005af194 + iVar1 * 0x1d84;
     }
-    *(uint *)(puVar2 + 0x15d8) = *(uint *)(puVar2 + 0x15d8) | 0x40;
+    /* PATCH v1.01i (original-game fix): guard NULL player pointer when owner is outside 0..15. */
+    if (puVar2 != (undefined *)0x0) {
+      *(uint *)(puVar2 + 0x15d8) = *(uint *)(puVar2 + 0x15d8) | 0x40;
+    }
     FUN_004869d0(&DAT_005aa12c,*(undefined4 *)((int)this + 0x68));
   }
   return;

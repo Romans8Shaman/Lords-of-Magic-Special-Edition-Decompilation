@@ -42,12 +42,19 @@ int * __thiscall rb_004f6e70(void *this,int *param_1)
   }
   else {
     *(undefined4 *)((int)this + 4) = 1;
-    FUN_005397f0((char *)&local_18,4,1,param_1);
+    /* PATCH v1.01i (original-game fix): check fread results and guard NULL sprite allocation. */
+    if (FUN_005397f0((char *)&local_18,4,1,param_1) != 1 || local_18 < 0) {
+      *(undefined4 *)((int)this + 4) = 0;
+      return (int *)0x0;
+    }
     local_1c = 0;
     if (0 < local_18) {
       do {
         piVar1 = (int *)0x0;
-        FUN_005397f0((char *)&local_14,4,1,param_1);
+        if (FUN_005397f0((char *)&local_14,4,1,param_1) != 1) {
+          *(undefined4 *)((int)this + 4) = 0;
+          return (int *)0x0;
+        }
         switch(local_14) {
         case 0:
           puStack_10 = (undefined4 *)Ordinal_401(0x5dc,s_C__lomse_source_storm_h_00555130,0x3ef,0);
@@ -104,6 +111,10 @@ LAB_004f706c:
         }
 LAB_004f7072:
 LAB_004f7074:
+        if (this_00 == (int *)0x0) {
+          *(undefined4 *)((int)this + 4) = 0;
+          return (int *)0x0;
+        }
         this_00[0x10] = (int)this;
         ((undefined4 (__thiscall *)(__typeof__(this_00), __typeof__(param_1)))(**(code **)(*this_00 + 0x24)))(this_00,param_1);
         if (((piVar1 == (int *)0x0) || (local_20 != (int *)0x0)) || (piVar1[0x15] < 0)) {

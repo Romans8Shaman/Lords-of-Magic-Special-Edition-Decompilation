@@ -125,9 +125,10 @@ void __thiscall rb_004b6fc0(void *this,int param_1)
         else {
           puVar8 = &DAT_005af194 + DAT_005aa784 * 0x1d84;
         }
-        local_4 = *(int *)(puVar8 + 0x15dc);
+        /* PATCH v1.01i (original-game fix): guard NULL player pointers instead of reading NULL+0x15dc. */
+        local_4 = (puVar8 != (undefined *)0x0) ? *(int *)(puVar8 + 0x15dc) : 0;
         if ((DAT_005aa788 < 0) || (0xf < DAT_005aa788)) {
-          iVar2 = iRam000015dc;
+          iVar2 = 0;
         }
         else {
           iVar2 = (&DAT_005b0770)[DAT_005aa788 * 0x761];

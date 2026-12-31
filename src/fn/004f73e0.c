@@ -31,10 +31,13 @@ undefined4 __thiscall rb_004f73e0(void *this, int *fp, int count)
 
   if (fp == 0) return 0;
   if (count == 0) FUN_004f5d20(this);
-  FUN_005397f0(&count, 4, 1, fp);
-  obj = 0;
+  /* PATCH v1.01i (original-game fix): reject truncated reads, negative counts, unrecognized
+   * sprite types (005047d0 is a no-op stub), and allocation failures instead of dereferencing
+   * a NULL or stale obj pointer. */
+  if (FUN_005397f0(&count, 4, 1, fp) != 1 || count < 0) return 0;
   for (i = 0; i < count; i = i + 1) {
-    FUN_005397f0(&type, 4, 1, fp);
+    if (FUN_005397f0(&type, 4, 1, fp) != 1) return 0;
+    obj = 0;
     size = 0;
     ctor = 0;
     switch (type) {
@@ -48,12 +51,13 @@ undefined4 __thiscall rb_004f73e0(void *this, int *fp, int count)
     case 9: size = 0x148; ctor = (ctor_t)0x004acf00; break;
     default:
       FUN_005047d0((void *)0x00584ae8, (const char *)0x0055b550); /* "Unrecognized sprite type" */
-      break;
+      return 0;
     }
     if (ctor != 0) {
       mem = Ordinal_401(size, (const char *)0x00555130, 0x3ef, 0);
       obj = (mem != 0) ? ctor(mem) : 0;
     }
+    if (obj == 0) return 0;
     obj[0x10] = (int)this;
     ((void (__thiscall *)(void *, int *))(*(void **)(*obj + 0x28)))(obj, fp);
   }

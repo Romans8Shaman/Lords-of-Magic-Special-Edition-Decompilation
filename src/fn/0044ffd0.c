@@ -98,12 +98,15 @@ undefined4 __thiscall rb_0044ffd0(void *this,int *param_1)
       this_01 = &DAT_005af194 + iVar2 * 0x1d84;
     }
     FUN_00441350(this_00,uVar1,param_1[2],auStack_5fc,1);
-    *(int *)(this_01 + 0xd04) = *(int *)(this_01 + 0xd04) - iStack_5f4;
-    *(uint *)(this_01 + 0x15d8) = *(uint *)(this_01 + 0x15d8) | 0x40;
-    *(uint *)(this_01 + 0xcfc) = *(int *)(this_01 + 0xcfc) - auStack_5fc[0];
-    *(uint *)(this_01 + 0x15d8) = *(uint *)(this_01 + 0x15d8) | 0x40;
-    *(int *)(this_01 + 0xd08) = *(int *)(this_01 + 0xd08) - iStack_5f0;
-    *(uint *)(this_01 + 0x15d8) = *(uint *)(this_01 + 0x15d8) | 0x40;
+    /* PATCH v1.01i (original-game fix): guard NULL player pointer when building owner is outside 0..15. */
+    if (this_01 != (undefined *)0x0) {
+      *(int *)(this_01 + 0xd04) = *(int *)(this_01 + 0xd04) - iStack_5f4;
+      *(uint *)(this_01 + 0x15d8) = *(uint *)(this_01 + 0x15d8) | 0x40;
+      *(uint *)(this_01 + 0xcfc) = *(int *)(this_01 + 0xcfc) - auStack_5fc[0];
+      *(uint *)(this_01 + 0x15d8) = *(uint *)(this_01 + 0x15d8) | 0x40;
+      *(int *)(this_01 + 0xd08) = *(int *)(this_01 + 0xd08) - iStack_5f0;
+      *(uint *)(this_01 + 0x15d8) = *(uint *)(this_01 + 0x15d8) | 0x40;
+    }
     iVar2 = FUN_0043e7b0((int)this_00);
     if (iVar2 != 0) {
       iVar7 = *(int *)(iVar2 + 0xe0) - (iStack_5ec >> 8);
@@ -164,8 +167,8 @@ undefined4 __thiscall rb_0044ffd0(void *this,int *param_1)
         iVar2 = iStack_624;
       }
       pvVar3 = local_61c;
-      iVar2 = FUN_00480130(local_61c,iVar2,pvVar6,*(int *)(this_01 + 0x15a8),local_618,0,0,
-                           *(undefined4 *)(iVar7 + 0xe8),&iStack_610,&iStack_60c,param_1[2],-1);
+      iVar2 = (this_01 != (undefined *)0x0) ? FUN_00480130(local_61c,iVar2,pvVar6,*(int *)(this_01 + 0x15a8),local_618,0,0,
+                           *(undefined4 *)(iVar7 + 0xe8),&iStack_610,&iStack_60c,param_1[2],-1) : 0;
       pvVar6 = DAT_005a7b78;
       if (iVar2 != 0) {
         uStack_600 = *(undefined4 *)((int)pvVar3 + 0x4fc4);

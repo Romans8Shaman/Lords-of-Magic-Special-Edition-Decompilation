@@ -46,11 +46,19 @@ undefined4 __thiscall rb_004f7120(void *this, int *volatile param_1, int volatil
       FUN_004f5d20(this);
     }
     *(undefined4 *)((int)this + 4) = 1;
-    FUN_005397f0((char *)&param_1,4,1,a1);
+    /* PATCH v1.01i (original-game fix): check fread results, reset loading flag on error,
+     * and guard NULL sprite allocation. */
+    if (FUN_005397f0((char *)&param_1,4,1,a1) != 1 || (int)param_1 < 0) {
+      *(undefined4 *)((int)this + 4) = 0;
+      return 0;
+    }
     iVar2 = 0;
     if (0 < (int)param_1) {
       do {
-        FUN_005397f0((char *)&local_14,4,1,a1);
+        if (FUN_005397f0((char *)&local_14,4,1,a1) != 1) {
+          *(undefined4 *)((int)this + 4) = 0;
+          return 0;
+        }
         switch(local_14) {
         case 0:
           puStack_10 = (undefined4 *)Ordinal_401(0x5dc,s_C__lomse_source_storm_h_00555130,0x3ef,0);
@@ -84,6 +92,7 @@ LAB_004f7308:
           break;
         default:
           FUN_005047d0(s_Unrecognized_sprite_type_0055b550);
+          *(undefined4 *)((int)this + 4) = 0;
           return 0;
         case 7:
           this_00 = FUN_0047cbd0();
@@ -99,6 +108,10 @@ LAB_004f7308:
           this_00 = FUN_004acf00(puStack_10);
         }
 LAB_004f730e:
+        if (this_00 == (int *)0x0) {
+          *(undefined4 *)((int)this + 4) = 0;
+          return 0;
+        }
         this_00[0x10] = (int)this;
         ((undefined4 (__thiscall *)(__typeof__(this_00), __typeof__(a1)))(**(code **)(*this_00 + 0x24)))(this_00,a1);
         if (((byte)iVar2 & 7) == 7) {

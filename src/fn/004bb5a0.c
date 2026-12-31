@@ -34,6 +34,10 @@ undefined4 __fastcall rb_004bb5a0(int param_1)
   else {
     puVar3 = &DAT_005af194 + DAT_005aa788 * 0x1d84;
   }
+  /* PATCH v1.01i (original-game fix): guard NULL player pointers for out-of-range owners. */
+  if ((puVar2 == (undefined *)0x0) || (puVar3 == (undefined *)0x0)) {
+    return 0;
+  }
   if (((puVar2[0x15d8] & 2) != 0) && ((puVar3[0x15d8] & 2) != 0)) {
     iVar1 = FUN_004bb560((int)puVar2);
     return (uint)(iVar1 != 0);

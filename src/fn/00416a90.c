@@ -138,7 +138,8 @@ undefined4 __thiscall rb_00416a90(void *this,uint param_1,uint param_2,int param
           (bVar3 = FUN_00416a70((int)this), bVar3 != 0)) &&
          (((DAT_00555870 & 0x80000) == 0 ||
           (bVar3 = FUN_00416a70((int)this), bVar3 == 0)))))))))) &&
-     (*(int *)((int)this + 0x38) < 0)) {
+     (*(int *)((int)this + 0x38) < 0) && (puStack_44 != (undefined *)0x0)) {
+    /* PATCH v1.01i (original-game fix): match nearby null checks on puStack_44. */
     *(undefined4 *)((int)this + 0x38) = *(undefined4 *)(puStack_44 + 0x24);
   }
   if ((~*(uint *)((int)this + 0x30) & 0x100) != 0) {
@@ -234,6 +235,7 @@ undefined4 __thiscall rb_00416a90(void *this,uint param_1,uint param_2,int param
         FUN_00430500(pvVar7,iVar5 + param_1,iVar10 + param_2,1);
         if (((-1 < *(char *)((int)this + 0x5d8)) &&
             (*(int *)((int)this + 0x48) == *(int *)(&DAT_005a7d90 + DAT_005a7d8c * 0x400))) &&
+           (puStack_44 != (undefined *)0x0) &&
            (pvVar7 = (void *)FUN_00491c20(&DAT_005a7b50,*(int *)(puStack_44 + 100)),
            pvVar7 != (void *)0x0)) {
           cVar1 = *(char *)((int)this + 0x5d8);

@@ -54,6 +54,10 @@ undefined4 __thiscall rb_004b6be0(void *this,int param_1,int param_2)
   else {
     puVar4 = &DAT_005af194 + param_1 * 0x1d84;
   }
+  /* PATCH v1.01i (original-game fix): guard NULL player pointer before copying player name. */
+  if (puVar4 == (undefined *)0x0) {
+    return 0;
+  }
   uVar8 = 0xffffffff;
   pcVar10 = &DAT_00579274;
   do {

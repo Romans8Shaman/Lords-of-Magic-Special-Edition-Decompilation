@@ -134,15 +134,23 @@ undefined4 __fastcall rb_004a9470(void *param_1)
               else {
                 puVar6 = (undefined4 *)(iVar2 * 0x10 + *(int *)((int)param_1 + 0x22c));
               }
-              if (puVar6 == (undefined4 *)0x0) {
-                FUN_005047d0(s_bad_coordinates_0055cbd0);
-              }
               puVar14 = (undefined4 *)(iVar13 * 0x10 + *(int *)((int)param_1 + 0xac));
               iVar12 = iVar12 + 1;
-              *puVar14 = *puVar6;
-              puVar14[1] = puVar6[1];
-              puVar14[2] = puVar6[2];
-              puVar14[3] = puVar6[3];
+              /* PATCH v1.01i (original-game fix): 005047d0 is a no-op stub, so an out-of-range
+               * terrain index left puVar6 NULL and crashed copying *puVar6. */
+              if (puVar6 == (undefined4 *)0x0) {
+                FUN_005047d0(s_bad_coordinates_0055cbd0);
+                *puVar14 = 0;
+                puVar14[1] = 0;
+                puVar14[2] = 0;
+                puVar14[3] = 0;
+              }
+              else {
+                *puVar14 = *puVar6;
+                puVar14[1] = puVar6[1];
+                puVar14[2] = puVar6[2];
+                puVar14[3] = puVar6[3];
+              }
               iVar2 = *(int *)((int)param_1 + 0xb8);
             } while (iVar12 < iVar2);
           }

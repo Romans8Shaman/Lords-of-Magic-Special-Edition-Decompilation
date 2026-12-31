@@ -55,6 +55,7 @@ void __thiscall rb_004fbc50(void *this,int param_1)
       if (-1 < local_8) {
         uVar4 = *(uint *)(param_1 + 0x1c);
         local_18 = -1;
+        local_c = 0;
         iVar1 = -1;
         if (-1 < *(int *)((int)this + 0x24)) {
           iVar1 = -0x58;
@@ -85,13 +86,17 @@ void __thiscall rb_004fbc50(void *this,int param_1)
           } while (local_18 < *(int *)((int)this + 0x24));
           iVar1 = local_18;
         }
-        if (local_c == 0) {
-          FUN_004f5b30((void *)(iVar1 * 0x58 + *(int *)((int)this + 0x1c)),2);
-          *(undefined4 *)(iVar1 * 0x58 + 0x44 + *(int *)((int)this + 0x1c)) = 2;
-        }
-        else {
-          FUN_004f5b30((void *)(iVar1 * 0x58 + *(int *)((int)this + 0x1c)),3);
-          *(undefined4 *)(iVar1 * 0x58 + 0x44 + *(int *)((int)this + 0x1c)) = 3;
+        /* PATCH v1.01i (original-game fix): if the path is empty (first step == 8) or
+         * max markers < 0, iVar1 stays -1 and writing to markers[-1] (-0x58) corrupts the heap. */
+        if (iVar1 >= 0) {
+          if (local_c == 0) {
+            FUN_004f5b30((void *)(iVar1 * 0x58 + *(int *)((int)this + 0x1c)),2);
+            *(undefined4 *)(iVar1 * 0x58 + 0x44 + *(int *)((int)this + 0x1c)) = 2;
+          }
+          else {
+            FUN_004f5b30((void *)(iVar1 * 0x58 + *(int *)((int)this + 0x1c)),3);
+            *(undefined4 *)(iVar1 * 0x58 + 0x44 + *(int *)((int)this + 0x1c)) = 3;
+          }
         }
         iVar1 = FUN_00507200(param_1);
         if (0 < iVar1) {

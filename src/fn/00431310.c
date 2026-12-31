@@ -70,6 +70,12 @@ undefined4 __fastcall rb_00431310(int *param_1)
         puVar7 = &DAT_005af194 + iVar2 * 0x1d84;
       }
     }
+    /* PATCH v1.01i (original-game fix): skip trade execution if either player owner is
+     * out of range (NULL player pointer). */
+    if (puVar7 == (undefined *)0x0 || puVar8 == (undefined *)0x0) {
+      local_8 = local_8 + 1;
+      continue;
+    }
     local_4 = 7;
     psVar6 = (short *)((int)param_1 + (uint)(local_8 != 0) * 0x2a + 0x28);
     do {
@@ -171,28 +177,36 @@ undefined4 __fastcall rb_00431310(int *param_1)
       case '\a':
         FUN_004317f0(param_1,puVar8,(int)puVar7,(int)*psVar6);
         break;
+      /* PATCH v1.01i (original-game fix): guard NULL lookups if a traded city, building,
+       * or special site no longer exists when the treaty executes. */
       case '\b':
         pvVar4 = (void *)FUN_00482ac0(&DAT_005aa12c,(int)*psVar6,3);
-        if (*(int **)((int)pvVar4 + 0x44) != (int *)0x0) {
-          FUN_004245a0(*(int **)((int)pvVar4 + 0x44));
+        if (pvVar4 != (void *)0x0) {
+          if (*(int **)((int)pvVar4 + 0x44) != (int *)0x0) {
+            FUN_004245a0(*(int **)((int)pvVar4 + 0x44));
+          }
+          *(undefined4 *)((int)pvVar4 + 0x68) = *(undefined4 *)(puVar7 + 0x15a8);
+          FUN_0044ea50(pvVar4,*(int *)(puVar7 + 0x15a8));
         }
-        *(undefined4 *)((int)pvVar4 + 0x68) = *(undefined4 *)(puVar7 + 0x15a8);
-        FUN_0044ea50(pvVar4,*(int *)(puVar7 + 0x15a8));
         break;
       case '\t':
         pvVar4 = (void *)FUN_00482ac0(&DAT_005aa12c,(int)*psVar6,2);
-        if (*(int **)((int)pvVar4 + 0x48) != (int *)0x0) {
-          FUN_004245a0(*(int **)((int)pvVar4 + 0x48));
+        if (pvVar4 != (void *)0x0) {
+          if (*(int **)((int)pvVar4 + 0x48) != (int *)0x0) {
+            FUN_004245a0(*(int **)((int)pvVar4 + 0x48));
+          }
+          *(undefined4 *)((int)pvVar4 + 0x4c) = *(undefined4 *)(puVar7 + 0x15a8);
+          FUN_00446580(pvVar4,*(int *)(puVar7 + 0x15a8));
         }
-        *(undefined4 *)((int)pvVar4 + 0x4c) = *(undefined4 *)(puVar7 + 0x15a8);
-        FUN_00446580(pvVar4,*(int *)(puVar7 + 0x15a8));
         break;
       case '\v':
         uVar5 = FUN_00482ac0(&DAT_005aa12c,(int)*psVar6,1);
-        if (*(int **)(uVar5 + 0x58) != (int *)0x0) {
-          FUN_004245a0(*(int **)(uVar5 + 0x58));
+        if (uVar5 != 0) {
+          if (*(int **)(uVar5 + 0x58) != (int *)0x0) {
+            FUN_004245a0(*(int **)(uVar5 + 0x58));
+          }
+          *(undefined4 *)(uVar5 + 0x5c) = *(undefined4 *)(puVar7 + 0x15a8);
         }
-        *(undefined4 *)(uVar5 + 0x5c) = *(undefined4 *)(puVar7 + 0x15a8);
       }
       psVar6 = psVar6 + 3;
       local_4 = local_4 + -1;

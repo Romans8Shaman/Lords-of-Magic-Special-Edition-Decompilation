@@ -2,6 +2,25 @@
 
 Lords of Magic Special Edition 3.01 (`lomse.exe`, md5 `92a0d830e54a9d2934bb3e9b71dcad80`) rebuilt from source.
 
+## v1.01i — 31 December 2026 (All Fixes: 8 original-game bug fixes from static analysis)
+
+All eight fixes (across 18 functions) are for bugs already present in the original 1998 game and are applied to **All Fixes** only. **Rebuild-Fixes Only** is unchanged from v1.01g / v1.01h.
+
+1. **`004a5400` (map-save helper called by `op_savemap` `004dfbe0`):** Check `fopen` (`00539610`) for `NULL` and return `0` instead of crashing on `fwrite`/`fclose(NULL)`.
+2. **`004f73e0`, `004f6e70`, `004f7120` (save-game and map sprite loaders):** Check `fread` return values and reject negative counts, unrecognized sprite types (where `005047d0` is a no-op stub), and allocation failures instead of dereferencing a `NULL` or stale pointer; clear the loading flag on error.
+3. **`004a52e0` (map tile loader):** Validate `fread` return values, map dimensions (`1..4096`), tile record size (`1..8`), and final-chunk bounds to prevent heap buffer overflows on damaged maps or saves.
+4. **`004fbc50` (strategic-map army movement path preview):** Initialize `local_c = 0` and guard the end-marker write with `iVar1 >= 0` so an empty movement path cannot write 88 bytes (`-0x58`) before the marker buffer.
+5. **`004a3360` (diagonal step generator):** Change `else if (iVar2 < iVar7)` to `else` so exact 45-degree diagonals (`|dx| == |dy|`) initialize `local_20` and `local_1c` cleanly instead of reading uninitialized stack values.
+6. **`00431310` (diplomatic trade / treaty execution):** Guard `NULL` player pointers for invalid owners (`< 0` or `> 15`) and guard `NULL` lookups from `00482ac0` for traded cities (`case 8`), buildings (`case 9`), and special sites (`case 11`).
+7. **`004a9470` (tactical-map terrain copy):** When an out-of-range terrain index leaves `puVar6` `NULL` after the no-op stub `005047d0`, zero-fill the destination tile record instead of dereferencing `NULL`.
+8. **`00416a90`, `00481f80`, `004bb5a0`, `0044ffd0`, `0044ee90`, `00451d30`, `004225a0`, `004b6fc0`, `004b6be0` (remaining unchecked player-record `NULL` dereferences):** Guard all nine remaining sites where an owner outside `0..15` sets the player pointer to `NULL` before reading or writing player fields.
+
+**EXE SHA-256:**
+- All Fixes: `14490ae4c0b05937ce2bad6a10baec490fc11cfb3b0078ea325ad26326c24042`
+- Rebuild-Fixes Only: `67b797a54e39acea7f361552dffc367e72c2172493e6584ce834f84a11d6e362` (unchanged from v1.01g / v1.01h)
+
+---
+
 ## v1.01h — Five Original-Game Bug Fixes (All Fixes)
 
 Same compiler and hookset as v1.01g (llvm-mingw 20261104, `hookset_r149.txt`,

@@ -113,6 +113,10 @@ undefined4 __thiscall rb_0044ee90(void *this,void *param_1,int param_2,int param
     else {
       puVar5 = &DAT_005af194 + param_3 * 0x1d84;
     }
+    /* PATCH v1.01i (original-game fix): guard NULL player pointer when param_3 > 15. */
+    if (puVar5 == (undefined *)0x0) {
+      return 0;
+    }
     iVar1 = FUN_0044ede0(this,&local_f8,(int)param_1,param_2,param_3);
     if (iVar1 == 0) {
       return 0;

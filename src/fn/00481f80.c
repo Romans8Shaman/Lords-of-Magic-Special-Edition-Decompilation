@@ -37,7 +37,8 @@ undefined4 __fastcall rb_00481f80(int param_1)
         else {
           puVar4 = &DAT_005af194 + DAT_005cc9d4 * 0x1d84;
         }
-        if ((puVar4[0x15d8] & 2) == 0) {
+        /* PATCH v1.01i (original-game fix): guard NULL player pointer when DAT_005cc9d4 is out of 0..15. */
+        if ((puVar4 != (undefined *)0x0) && ((puVar4[0x15d8] & 2) == 0)) {
           return 1;
         }
       }

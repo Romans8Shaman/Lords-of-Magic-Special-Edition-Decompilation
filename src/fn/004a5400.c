@@ -14,6 +14,11 @@ undefined4 __thiscall rb_004a5400(void *this,LPCSTR param_1)
   int *piVar1;
   
   piVar1 = (int *)FUN_00539610(param_1,&DAT_00556168);
+  /* PATCH v1.01i (original-game fix): fopen (00539610) returns NULL on invalid or unwritable
+   * paths; passing NULL to fwrite/fclose crashes. Caller op_savemap (004dfbe0) checks for 0. */
+  if (piVar1 == (int *)0x0) {
+    return 0;
+  }
   FUN_004a5440(this,piVar1);
   FUN_005394d0(piVar1);
   return 1;

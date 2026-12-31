@@ -45,7 +45,9 @@ void __thiscall rb_004a3360(void *this,int param_1,int param_2,int param_3,int p
       local_1c = *(int *)((int)this + 0x54);
       local_20 = (iVar2 * local_1c) / iVar8;
     }
-    else if (iVar2 < iVar7) {
+    /* PATCH v1.01i (original-game fix): when |dx| == |dy| (exact 45-degree diagonal),
+     * neither strict inequality ran, leaving local_20 and local_1c uninitialized. */
+    else {
       local_20 = *(int *)((int)this + 0x54);
       iVar8 = 1;
       if (0 < iVar2) {

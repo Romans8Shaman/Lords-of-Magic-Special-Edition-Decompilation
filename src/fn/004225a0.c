@@ -101,7 +101,9 @@ undefined4 __thiscall rb_004225a0(void *this,void *param_1,int param_2)
     else {
       puVar7 = &DAT_005af194 + iVar10 * 0x1d84;
     }
-    if (((puVar9[0x15d8] & 2) == 0) && ((puVar7[0x15d8] & 1) != 0)) {
+    /* PATCH v1.01i (original-game fix): guard NULL player pointers for out-of-range owners. */
+    if ((puVar9 != (undefined *)0x0) && (puVar7 != (undefined *)0x0) &&
+        ((puVar9[0x15d8] & 2) == 0) && ((puVar7[0x15d8] & 1) != 0)) {
       iVar4 = *(int *)(&DAT_005a7d90 + DAT_005a7d8c * 0x400);
       iVar8 = ((undefined4 (__thiscall *)(__typeof__(this)))(**(code **)(*(int *)this + 0x3c)))(this);
       pvVar2 = DAT_005a7b78;
